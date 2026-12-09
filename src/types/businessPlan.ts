@@ -340,5 +340,14 @@ export interface BusinessPlanContent {
       locationLabel: string;
       emailLabel: string;
     };
+    appD: {
+      title: string;
+      subtitle: string;
+      exhibits: Array<{
+        code: string;
+        title: string;
+        caption: string;
+      }>;
+    };
   };
 }

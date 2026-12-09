@@ -1,7 +1,41 @@
 import { useState } from 'react';
+import {
+  Briefcase,
+  Building2,
+  Code2,
+  Crown,
+  EyeOff,
+  FileWarning,
+  Flag,
+  Footprints,
+  Globe,
+  GraduationCap,
+  Handshake,
+  Layers,
+  Lock,
+  MapPin,
+  MessageCircle,
+  MessageSquare,
+  Palette,
+  Rocket,
+  Scale,
+  Search,
+  ShieldAlert,
+  ShieldCheck,
+  ShoppingBag,
+  Smartphone,
+  Sparkles,
+  Stethoscope,
+  Utensils,
+  Video,
+  Wallet,
+  Wrench,
+  Zap,
+} from 'lucide-react';
 import { BusinessPlanContent, Language } from '../types/businessPlan';
 import { BUSINESS_PLAN_ASSETS } from '../data/businessPlanData';
 import { EditorialImage } from './EditorialImage';
+import { PromotionalFlyer } from './PromotionalFlyer';
 import {
   CapitalAllocationChart,
   CashFlowChart,
@@ -24,18 +58,58 @@ function SectionHeading({
   title: string;
 }) {
   return (
-    <div className="mb-10 border-b border-[#DED8CB] pb-6">
-      <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.14em] text-[#5C6672]">
-        <span className="font-mono font-semibold text-[#0369A1]">{index}</span>
-        <span aria-hidden="true">/</span>
-        <span>{kicker}</span>
+    <div className="mb-10 flex items-center gap-4 border-b border-[#DED8CB] pb-6">
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#0369A1]/30 bg-[#F0F8FC] font-mono text-sm font-bold text-[#0369A1]">
+        {index}
       </div>
-      <h2 className="mt-2.5 font-serif text-3xl font-semibold tracking-tight text-[#18222F] sm:text-4xl">
-        {title}
-      </h2>
+      <div>
+        <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#5C6672]">
+          {kicker}
+        </p>
+        <h2 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#18222F] sm:text-4xl">
+          {title}
+        </h2>
+      </div>
     </div>
   );
 }
+
+function CurvedSectionDivider({ flip = false }: { flip?: boolean }) {
+  return (
+    <div className="py-2" aria-hidden="true">
+      <svg
+        viewBox="0 0 1200 32"
+        preserveAspectRatio="none"
+        className={`h-6 w-full ${flip ? 'scale-x-[-1]' : ''}`}
+      >
+        <path
+          d="M0,16 Q300,2 600,16 T1200,16"
+          fill="none"
+          stroke="#DCD5C7"
+          strokeWidth="1.5"
+        />
+        <circle cx="600" cy="16" r="4" fill="#0369A1" opacity="0.65" />
+      </svg>
+    </div>
+  );
+}
+
+const SEGMENT_ICONS = [GraduationCap, ShoppingBag, Utensils, Stethoscope, Building2, Rocket];
+const PROBLEM_ICONS = [EyeOff, FileWarning, Scale];
+const MARKETING_ICONS = [
+  MessageCircle,
+  Footprints,
+  Sparkles,
+  GraduationCap,
+  Video,
+  Search,
+  Handshake,
+  Globe,
+  Briefcase,
+];
+const STEP_ICONS = [MessageSquare, Wallet, Layers, Rocket, Wrench];
+const RISK_ICONS = [ShieldAlert, Scale, Zap, Handshake, Lock, ShieldCheck];
+const ROADMAP_ICONS = [Flag, Video, Globe];
 
 export function BusinessPlanSections({ content, language }: BusinessPlanSectionsProps) {
   const [activeDeptId, setActiveDeptId] = useState<string>('all');
@@ -49,7 +123,7 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
   return (
     <div className="mx-auto max-w-[1200px] px-6">
       {/* 01. EXECUTIVE SUMMARY */}
-      <section id="executive-summary" className="border-b border-[#DED8CB] py-16 lg:py-20">
+      <section id="executive-summary" className="py-16 lg:py-20">
         <SectionHeading index={sec1.index} kicker={sec1.kicker} title={sec1.title} />
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -60,22 +134,30 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
             </div>
 
             <div className="grid grid-cols-1 gap-5 pt-2 sm:grid-cols-3">
-              {sec1.pillars.map((pillar) => (
-                <article
-                  key={pillar.num}
-                  className="border border-[#E5E0D5] bg-white p-5"
-                >
-                  <p className="font-mono text-xs font-semibold text-[#0369A1]">
-                    {pillar.num}
-                  </p>
-                  <h3 className="mt-2 font-serif text-lg font-semibold leading-snug text-[#18222F]">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#475467]">
-                    {pillar.body}
-                  </p>
-                </article>
-              ))}
+              {sec1.pillars.map((pillar, i) => {
+                const Icon = i === 0 ? Code2 : i === 1 ? Smartphone : Palette;
+                return (
+                  <article
+                    key={pillar.num}
+                    className="rounded-3xl border border-[#E5E0D5] bg-white p-5 shadow-xs"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F0F8FC] text-[#0369A1]">
+                        <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                      </span>
+                      <p className="font-mono text-xs font-semibold text-[#0369A1]">
+                        {pillar.num}
+                      </p>
+                    </div>
+                    <h3 className="mt-3 font-serif text-lg font-semibold leading-snug text-[#18222F]">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[#475467]">
+                      {pillar.body}
+                    </p>
+                  </article>
+                );
+              })}
             </div>
 
             <div className="max-w-2xl space-y-4 pt-2 text-base leading-[1.75] text-[#29323D]">
@@ -84,8 +166,8 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
               ))}
             </div>
 
-            <div className="my-8 border-t border-b border-[#DED8CB] py-6">
-              <blockquote className="font-serif text-2xl italic leading-relaxed text-[#18222F]">
+            <div className="my-8 rounded-3xl border border-[#CBE4F2] bg-[#F2F8FC] px-7 py-6">
+              <blockquote className="font-serif text-xl italic leading-relaxed text-[#18222F] sm:text-2xl">
                 {sec1.pullQuote}
               </blockquote>
             </div>
@@ -95,7 +177,7 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
 
           {/* Asymmetric Margin Rail */}
           <aside className="space-y-8 lg:col-span-4">
-            <div className="border border-[#18222F] bg-[#18222F] p-6 text-white">
+            <div className="rounded-3xl border border-[#18222F] bg-[#18222F] p-6 text-white shadow-sm">
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#7DD3FC]">
                 {sec1.investorDealTitle}
               </p>
@@ -114,15 +196,15 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
               </dl>
             </div>
 
-            <div className="border border-[#E5E0D5] bg-white p-6">
+            <div className="rounded-3xl border border-[#E5E0D5] bg-white p-6">
               <h3 className="font-serif text-lg font-semibold text-[#18222F]">
                 {sec1.targetsTitle}
               </h3>
               <ol className="mt-4 space-y-3.5 text-sm leading-relaxed text-[#344054]">
                 {sec1.targets.map((target, idx) => (
-                  <li key={idx} className="flex gap-3 border-t border-[#F0ECE3] pt-3 first:border-t-0 first:pt-0">
-                    <span className="font-mono text-xs font-semibold text-[#0369A1] pt-0.5">
-                      0{idx + 1}.
+                  <li key={idx} className="flex items-start gap-3 border-t border-[#F0ECE3] pt-3 first:border-t-0 first:pt-0">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#18222F] font-mono text-[10px] font-semibold text-white">
+                      0{idx + 1}
                     </span>
                     <span>{target}</span>
                   </li>
@@ -135,25 +217,41 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
               alt="Bonanjo commercial avenue in Douala, Cameroon showing the SME corridor served by Atsama Dev"
               caption={sec1.imageCaption}
               aspectClass="aspect-[16/9]"
+              variant="wave-card"
             />
           </aside>
         </div>
       </section>
 
+      <CurvedSectionDivider />
+
       {/* 02. COMPANY OVERVIEW & ABOUT THE FOUNDER */}
-      <section className="print-break-before border-b border-[#DED8CB] py-16 lg:py-20">
+      <section className="print-break-before py-16 lg:py-20">
         <SectionHeading index={sec2.index} kicker={sec2.kicker} title={sec2.title} />
 
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="border border-[#E5E0D5] bg-white p-5">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5 lg:sticky lg:top-8">
+            <div className="rounded-3xl border border-[#DED8CB] bg-white p-4 shadow-sm">
               <EditorialImage
-                src={BUSINESS_PLAN_ASSETS.founderPortrait}
-                alt="Atsama Owona Jules Deric working in his software studio beside dual code screens"
-                caption={sec2.portraitCaption}
+                src={BUSINESS_PLAN_ASSETS.founderWorkstation2}
+                alt="Atsama Owona Jules Deric, Founder & Lead Software Engineer standing in front of Atsama Dev studio office in Douala"
                 aspectClass="aspect-[3/4]"
                 objectPosition="object-top"
+                variant="rounded"
               />
+              <div className="mt-4 border-t border-[#ECE7DC] pt-3.5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="font-serif text-base font-semibold text-[#18222F]">
+                    {content.meta.preparedBy}
+                  </p>
+                  <span className="font-mono text-[11px] font-semibold text-[#0369A1]">
+                    Yassa · Douala
+                  </span>
+                </div>
+                <p className="mt-1.5 font-serif text-xs italic leading-relaxed text-[#5C6672]">
+                  {sec2.portraitCaption}
+                </p>
+              </div>
             </div>
           </div>
 
@@ -166,7 +264,7 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
               ))}
             </div>
 
-            <div className="border border-[#E5E0D5] bg-white p-6">
+            <div className="rounded-3xl border border-[#BAE6FD] bg-[#F0F8FC] p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0369A1]">
                 {sec2.oneLineLabel}
               </p>
@@ -175,7 +273,7 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
               </p>
             </div>
 
-            <div className="border border-[#E5E0D5] bg-white p-6">
+            <div className="rounded-3xl border border-[#E5E0D5] bg-white p-6">
               <h3 className="font-serif text-lg font-semibold text-[#18222F]">
                 {sec2.techStackTitle}
               </h3>
@@ -226,22 +324,32 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
                   hotelSuite: BUSINESS_PLAN_ASSETS.hotelSuite,
                   doualaPort: BUSINESS_PLAN_ASSETS.operationsPort,
                   visitCardFront: BUSINESS_PLAN_ASSETS.servicesShowcase,
-                  visitCardBack: BUSINESS_PLAN_ASSETS.marketingDemo,
+                  visitCardBack: BUSINESS_PLAN_ASSETS.visitCardBack,
                   devledgerQr: BUSINESS_PLAN_ASSETS.devledgerQr,
                   brandSignage: BUSINESS_PLAN_ASSETS.brandSignage,
+                };
+                const ratioMap = {
+                  devledgerReceipt: 'aspect-[10/7]',
+                  hotelSuite: 'aspect-[4/3]',
+                  doualaPort: 'aspect-[2/1]',
+                  brandSignage: 'aspect-[3/2]',
+                  visitCardFront: 'aspect-[4/3]',
+                  visitCardBack: 'aspect-[4/3]',
+                  devledgerQr: 'aspect-[9/8]',
                 };
                 return (
                   <article
                     key={proj.id}
-                    className="flex flex-col justify-between border border-[#E5E0D5] bg-white p-4"
+                    className="flex flex-col justify-between rounded-3xl border border-[#E5E0D5] bg-white p-4 shadow-xs"
                   >
                     <div>
                       <EditorialImage
                         src={imgMap[proj.imageKey]}
                         alt={`${proj.title} — ${proj.subtitle}`}
-                        aspectClass="aspect-[4/3]"
+                        aspectClass={ratioMap[proj.imageKey]}
+                        variant="rounded"
                       />
-                      <div className="mt-3 flex items-center justify-between gap-2 text-[11px] font-mono text-[#0369A1]">
+                      <div className="mt-3 flex items-center justify-between gap-2 font-mono text-[11px] text-[#0369A1]">
                         <span>{proj.category}</span>
                       </div>
                       <h4 className="mt-1 font-serif text-base font-semibold text-[#18222F]">
@@ -262,8 +370,10 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
         )}
       </section>
 
+      <CurvedSectionDivider flip />
+
       {/* 03. MARKET ANALYSIS */}
-      <section id="market-analysis" className="print-break-before border-b border-[#DED8CB] py-16 lg:py-20">
+      <section id="market-analysis" className="print-break-before py-16 lg:py-20">
         <SectionHeading index={sec3.index} kicker={sec3.kicker} title={sec3.title} />
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -273,22 +383,30 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
             </p>
 
             <div className="mt-8 space-y-5">
-              {sec3.problems.map((prob) => (
-                <article
-                  key={prob.title}
-                  className="border border-[#E5E0D5] bg-white p-6"
-                >
-                  <h3 className="font-serif text-lg font-semibold text-[#18222F]">
-                    {prob.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#475467]">
-                    {prob.body}
-                  </p>
-                </article>
-              ))}
+              {sec3.problems.map((prob, idx) => {
+                const Icon = PROBLEM_ICONS[idx % PROBLEM_ICONS.length];
+                return (
+                  <article
+                    key={prob.title}
+                    className="rounded-3xl border border-[#E5E0D5] bg-white p-6 shadow-xs"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF2F2] text-[#B91C1C]">
+                        <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                      </span>
+                      <h3 className="font-serif text-lg font-semibold text-[#18222F]">
+                        {prob.title}
+                      </h3>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-[#475467]">
+                      {prob.body}
+                    </p>
+                  </article>
+                );
+              })}
             </div>
 
-            <div className="mt-8 border-t border-b border-[#DED8CB] py-6">
+            <div className="mt-8 rounded-3xl border-l-4 border-[#0369A1] bg-[#F2F8FC] px-6 py-5">
               <p className="font-serif text-xl italic leading-relaxed text-[#18222F]">
                 {sec3.bridgeStatement}
               </p>
@@ -298,14 +416,22 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
           <div className="space-y-8 lg:col-span-5">
             <EditorialImage
               src={BUSINESS_PLAN_ASSETS.marketCommerce}
-              alt="Port Autonome de Douala central gateway and maritime commerce district in Cameroon"
+              alt="Modern Akwa and Bonanjo high-rise towers in Douala illustrating commercial market demand"
               caption={sec3.imageCaption}
-              aspectClass="aspect-[16/9]"
+              aspectClass="aspect-[10/9]"
+              variant="wave-card"
             />
 
-            <div className="grid grid-cols-2 gap-px border border-[#DED8CB] bg-[#DED8CB]">
-              {sec3.marketMetrics.map((m) => (
-                <div key={m.label} className="bg-white p-4">
+            <div className="grid grid-cols-2 gap-3.5">
+              {sec3.marketMetrics.map((m, idx) => (
+                <div
+                  key={m.label}
+                  className={`rounded-2xl border p-4 ${
+                    idx === 3
+                      ? 'border-[#0369A1] bg-[#F0F8FC]'
+                      : 'border-[#DED8CB] bg-white'
+                  }`}
+                >
                   <p className="text-[11px] uppercase tracking-wider text-[#667085]">
                     {m.label}
                   </p>
@@ -317,7 +443,7 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
               ))}
             </div>
 
-            <div className="border border-[#E5E0D5] bg-white p-6">
+            <div className="rounded-3xl border border-[#E5E0D5] bg-white p-6">
               <h3 className="font-serif text-lg font-semibold text-[#18222F]">
                 {sec3.marketMathTitle}
               </h3>
@@ -334,31 +460,39 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
             {sec3.targetMarketTitle}
           </h3>
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {sec3.targetSegments.map((seg, idx) => (
-              <div
-                key={seg.segment}
-                className="border border-[#E5E0D5] bg-white p-5"
-              >
-                <div className="flex items-baseline justify-between gap-2 text-xs">
-                  <span className="font-mono font-semibold text-[#0369A1]">
-                    0{idx + 1}
-                  </span>
-                  <span className="text-[#667085]">Douala</span>
+            {sec3.targetSegments.map((seg, idx) => {
+              const Icon = SEGMENT_ICONS[idx % SEGMENT_ICONS.length];
+              return (
+                <div
+                  key={seg.segment}
+                  className="rounded-3xl border border-[#E5E0D5] bg-white p-5 shadow-xs"
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F0F8FC] text-[#0369A1]">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[#667085]">
+                      <MapPin className="h-3 w-3 text-[#0369A1]" aria-hidden="true" />
+                      Douala
+                    </span>
+                  </div>
+                  <h4 className="mt-3 font-serif text-lg font-semibold text-[#18222F]">
+                    {seg.segment}
+                  </h4>
+                  <p className="mt-2 text-sm leading-relaxed text-[#475467]">
+                    {seg.detail}
+                  </p>
                 </div>
-                <h4 className="mt-2 font-serif text-lg font-semibold text-[#18222F]">
-                  {seg.segment}
-                </h4>
-                <p className="mt-2 text-sm leading-relaxed text-[#475467]">
-                  {seg.detail}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
+      <CurvedSectionDivider />
+
       {/* 04. PRODUCTS AND SERVICES */}
-      <section id="products-services" className="print-break-before border-b border-[#DED8CB] py-16 lg:py-20">
+      <section id="products-services" className="print-break-before py-16 lg:py-20">
         <SectionHeading index={sec4.index} kicker={sec4.kicker} title={sec4.title} />
 
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
@@ -368,11 +502,11 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
             </p>
 
             {/* Interactive Department Filter Tabs */}
-            <div className="no-print mt-6 inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#DCD5C7] bg-[#F1ECE2] p-1">
+            <div className="no-print mt-6 inline-flex flex-wrap items-center gap-1 rounded-2xl border border-[#DCD5C7] bg-[#F1ECE2] p-1">
               <button
                 type="button"
                 onClick={() => setActiveDeptId('all')}
-                className={`min-h-[36px] rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] ${
+                className={`min-h-[36px] rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] ${
                   activeDeptId === 'all'
                     ? 'bg-white text-[#18222F] shadow-xs'
                     : 'text-[#5C6672] hover:text-[#18222F]'
@@ -385,7 +519,7 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
                   key={dept.id}
                   type="button"
                   onClick={() => setActiveDeptId(dept.id)}
-                  className={`min-h-[36px] rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] ${
+                  className={`min-h-[36px] rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] ${
                     activeDeptId === dept.id
                       ? 'bg-white text-[#18222F] shadow-xs'
                       : 'text-[#5C6672] hover:text-[#18222F]'
@@ -403,72 +537,81 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
               alt="Ngo'o Elise CMYK print brand identity business card designed by Atsama Dev"
               caption={sec4.imageCaption}
               aspectClass="aspect-[4/3]"
+              variant="wave-card"
             />
           </div>
         </div>
 
         <div className="mt-12 space-y-12">
-          {visibleDepartments.map((dept) => (
-            <div key={dept.id} className="print-avoid-break border-t border-[#DED8CB] pt-8">
-              <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-                <div>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0369A1]">
-                    {dept.code} · {dept.subtitle}
-                  </p>
-                  <h3 className="mt-1.5 font-serif text-2xl font-semibold text-[#18222F]">
-                    {dept.title}
-                  </h3>
-                </div>
-                <p className="max-w-lg text-sm leading-relaxed text-[#475467]">
-                  {dept.intro}
-                </p>
-              </div>
-
-              <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-                {dept.packages.map((pkg) => (
-                  <article
-                    key={pkg.name}
-                    className={`flex flex-col justify-between border p-6 ${
-                      pkg.highlight
-                        ? 'border-[#0369A1] bg-[#F4FAFD]'
-                        : 'border-[#E5E0D5] bg-white'
-                    }`}
-                  >
+          {visibleDepartments.map((dept, dIdx) => {
+            const DeptIcon = dIdx === 0 ? Palette : dIdx === 1 ? Globe : Smartphone;
+            return (
+              <div key={dept.id} className="print-avoid-break border-t border-[#DED8CB] pt-8">
+                <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                  <div className="flex items-start gap-3.5">
+                    <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#18222F] text-white">
+                      <DeptIcon className="h-5 w-5" aria-hidden="true" />
+                    </span>
                     <div>
-                      <div className="flex items-center justify-between gap-2 text-xs text-[#5C6672]">
-                        <span>{pkg.delivery}</span>
-                        {pkg.highlight && (
-                          <span className="font-semibold text-[#0369A1]">
-                            {language === 'fr' ? 'Offre Clé' : 'Core Offer'}
-                          </span>
-                        )}
-                      </div>
-                      <h4 className="mt-2 font-serif text-xl font-semibold text-[#18222F]">
-                        {pkg.name}
-                      </h4>
-                      <p className="mt-2 font-mono text-lg font-semibold text-[#0369A1] tabular-nums">
-                        {pkg.price}
+                      <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0369A1]">
+                        {dept.code} · {dept.subtitle}
                       </p>
-                      <p className="mt-3 text-sm leading-relaxed text-[#475467]">
-                        {pkg.description}
-                      </p>
+                      <h3 className="mt-1 font-serif text-2xl font-semibold text-[#18222F]">
+                        {dept.title}
+                      </h3>
                     </div>
-                  </article>
-                ))}
-              </div>
+                  </div>
+                  <p className="max-w-lg text-sm leading-relaxed text-[#475467]">
+                    {dept.intro}
+                  </p>
+                </div>
 
-              {dept.whyItMatters && (
-                <p className="mt-4 text-sm italic leading-relaxed text-[#475467]">
-                  {dept.whyItMatters}
-                </p>
-              )}
-            </div>
-          ))}
+                <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+                  {dept.packages.map((pkg) => (
+                    <article
+                      key={pkg.name}
+                      className={`flex flex-col justify-between rounded-3xl border p-6 ${
+                        pkg.highlight
+                          ? 'border-[#0369A1] bg-[#F4FAFD] shadow-xs'
+                          : 'border-[#E5E0D5] bg-white'
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 text-xs text-[#5C6672]">
+                          <span>{pkg.delivery}</span>
+                          {pkg.highlight && (
+                            <span className="font-semibold text-[#0369A1]">
+                              {language === 'fr' ? 'Offre Clé' : 'Core Offer'}
+                            </span>
+                          )}
+                        </div>
+                        <h4 className="mt-2 font-serif text-xl font-semibold text-[#18222F]">
+                          {pkg.name}
+                        </h4>
+                        <p className="mt-2 font-mono text-lg font-semibold text-[#0369A1] tabular-nums">
+                          {pkg.price}
+                        </p>
+                        <p className="mt-3 text-sm leading-relaxed text-[#475467]">
+                          {pkg.description}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                {dept.whyItMatters && (
+                  <p className="mt-4 text-sm italic leading-relaxed text-[#475467]">
+                    {dept.whyItMatters}
+                  </p>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         {/* Maintenance & Payment Terms Strip */}
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="border border-[#18222F] bg-[#18222F] p-6 text-white lg:col-span-7">
+          <div className="rounded-3xl border border-[#18222F] bg-[#18222F] p-6 text-white lg:col-span-7">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <span className="font-mono text-xs font-semibold text-[#7DD3FC]">
                 {sec4.maintenance.code}
@@ -485,7 +628,7 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
             </p>
           </div>
 
-          <div className="border border-[#E5E0D5] bg-white p-6 lg:col-span-5">
+          <div className="rounded-3xl border border-[#E5E0D5] bg-white p-6 lg:col-span-5">
             <h3 className="font-serif text-lg font-semibold text-[#18222F]">
               {sec4.paymentTermsTitle}
             </h3>
@@ -496,52 +639,59 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
         </div>
       </section>
 
-      {/* 05. MARKETING STRATEGIES */}
-      <section className="print-break-before border-b border-[#DED8CB] py-16 lg:py-20">
+      <CurvedSectionDivider flip />
+
+      {/* 05. MARKETING STRATEGIES — UPGRADED CURVED FLYER + 9 GROWTH CHANNELS */}
+      <section className="print-break-before py-16 lg:py-20">
         <SectionHeading index={sec5.index} kicker={sec5.kicker} title={sec5.title} />
 
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <EditorialImage
-              src={BUSINESS_PLAN_ASSETS.marketingDemo}
-              alt="Official AtsamaDr services flyer detailing Graphic Design, Web Development, and Mobile App Development with WhatsApp QR code"
-              caption={sec5.imageCaption}
-              aspectClass="aspect-[3/4]"
-              objectFit="object-contain"
-              className="mx-auto max-w-sm lg:max-w-none"
-            />
-            <p className="mt-6 text-base leading-[1.75] text-[#29323D]">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-5">
+            <PromotionalFlyer language={language} />
+            <p className="font-serif text-xs italic leading-relaxed text-[#5C6672]">
+              {sec5.imageCaption}
+            </p>
+            <p className="pt-2 text-base leading-[1.75] text-[#29323D]">
               {sec5.intro}
             </p>
           </div>
 
-          <div className="divide-y divide-[#DED8CB] border-t border-b border-[#DED8CB] lg:col-span-7">
-            {sec5.strategies.map((strat, idx) => (
-              <div key={strat.title} className="py-5 first:pt-4 last:pb-4">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs font-semibold text-[#0369A1]">
-                      0{idx + 1}
-                    </span>
-                    <h3 className="font-serif text-lg font-semibold text-[#18222F]">
-                      {strat.title}
-                    </h3>
+          <div className="grid grid-cols-1 gap-4 lg:col-span-7">
+            {sec5.strategies.map((strat, idx) => {
+              const Icon = MARKETING_ICONS[idx % MARKETING_ICONS.length];
+              return (
+                <div
+                  key={strat.title}
+                  className="flex items-start gap-4 rounded-3xl border border-[#E5E0D5] bg-white p-5 shadow-xs"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#18222F] text-white">
+                    <Icon className="h-4.5 w-4.5 text-[#7DD3FC]" aria-hidden="true" />
                   </div>
-                  <span className="font-mono text-xs text-[#5C6672]">
-                    {strat.channel}
-                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-serif text-base font-semibold text-[#18222F] sm:text-lg">
+                        <span className="mr-2 font-mono text-xs text-[#0369A1]">0{idx + 1}.</span>
+                        {strat.title}
+                      </h3>
+                      <span className="font-mono text-[11px] font-semibold text-[#0369A1]">
+                        {strat.channel}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#475467]">
+                      {strat.description}
+                    </p>
+                  </div>
                 </div>
-                <p className="mt-2 pl-7 text-sm leading-relaxed text-[#475467]">
-                  {strat.description}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
+      <CurvedSectionDivider />
+
       {/* 06. COMPETITIVE ANALYSIS */}
-      <section className="border-b border-[#DED8CB] py-16 lg:py-20">
+      <section className="py-16 lg:py-20">
         <SectionHeading index={sec6.index} kicker={sec6.kicker} title={sec6.title} />
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -556,6 +706,7 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
               alt="GICAM Employers Headquarters in Bonanjo, Douala representing the high-cost corporate tier"
               caption={sec6.imageCaption}
               aspectClass="aspect-[16/9]"
+              variant="wave-card"
             />
           </div>
 
@@ -563,16 +714,21 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
             <h3 className="font-serif text-xl font-semibold text-[#18222F]">
               {sec6.advantagesTitle}
             </h3>
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               {sec6.advantages.map((adv, i) => (
                 <div
                   key={adv.title}
-                  className="border border-[#E5E0D5] bg-white p-4"
+                  className="rounded-2xl border border-[#E5E0D5] bg-white p-4 shadow-xs"
                 >
-                  <p className="text-xs font-mono font-semibold text-[#0369A1]">
-                    0{i + 1} · {adv.title}
-                  </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#475467]">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0369A1] font-mono text-[10px] font-bold text-white">
+                      0{i + 1}
+                    </span>
+                    <p className="font-serif text-base font-semibold text-[#18222F]">
+                      {adv.title}
+                    </p>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-[#475467]">
                     {adv.detail}
                   </p>
                 </div>
@@ -581,8 +737,8 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
           </div>
         </div>
 
-        {/* Competitive Matrix Table */}
-        <div className="mt-12 overflow-x-auto border border-[#E5E0D5] bg-white">
+        {/* Competitive Matrix Table inside rounded shell */}
+        <div className="mt-12 overflow-x-auto rounded-3xl border border-[#E5E0D5] bg-white shadow-xs">
           <div className="border-b border-[#ECE7DC] px-6 py-4">
             <h3 className="font-serif text-lg font-semibold text-[#18222F]">
               {sec6.matrixTitle}
@@ -617,66 +773,80 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
         </div>
       </section>
 
+      <CurvedSectionDivider flip />
+
       {/* 07. OPERATIONAL PLAN & 08. ORGANIZATIONAL STRUCTURE */}
-      <section className="print-break-before border-b border-[#DED8CB] py-16 lg:py-20">
+      <section className="print-break-before py-16 lg:py-20">
         <SectionHeading index={sec7.index} kicker={sec7.kicker} title={sec7.title} />
 
         <p className="max-w-2xl text-base leading-[1.75] text-[#29323D]">
           {sec7.intro}
         </p>
 
+        {/* Connected Circular Workflow Timeline */}
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-5">
-          {sec7.steps.map((st) => (
-            <div
-              key={st.step}
-              className="flex flex-col justify-between border border-[#E5E0D5] bg-white p-5"
-            >
-              <div>
-                <p className="font-mono text-xs font-semibold text-[#0369A1]">
-                  {st.step}
-                </p>
-                <h3 className="mt-2 font-serif text-lg font-semibold text-[#18222F]">
-                  {st.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#475467]">
-                  {st.detail}
-                </p>
+          {sec7.steps.map((st, idx) => {
+            const Icon = STEP_ICONS[idx % STEP_ICONS.length];
+            return (
+              <div
+                key={st.step}
+                className="relative flex flex-col justify-between rounded-3xl border border-[#E5E0D5] bg-white p-5 shadow-xs"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#18222F] text-[#7DD3FC]">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold text-[#0369A1]">
+                      {st.step}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-serif text-lg font-semibold text-[#18222F]">
+                    {st.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#475467]">
+                    {st.detail}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-          <div className="grid grid-cols-1 gap-4 border border-[#E5E0D5] bg-white p-6 md:grid-cols-2 lg:col-span-7">
+        <div className="mt-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-5 rounded-3xl border border-[#E5E0D5] bg-white p-6 shadow-xs md:grid-cols-2 lg:col-span-8">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#5C6672]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#0369A1]">
                 {language === 'fr' ? 'Modèle d’Implantation' : 'Lean Studio Footprint'}
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#344054]">
+              <p className="mt-2 text-sm leading-relaxed text-[#344054]">
                 {sec7.workspaceNote}
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#5C6672]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#0369A1]">
                 {sec7.toolchainLabel}
               </p>
-              <p className="mt-1.5 font-mono text-xs leading-relaxed text-[#18222F]">
+              <p className="mt-2 font-mono text-xs leading-relaxed text-[#18222F]">
                 {sec7.toolchain}
               </p>
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
+            {/* Tall vertical arch container fitting CNPS Tower portrait dimensions seamlessly */}
             <EditorialImage
-              src={BUSINESS_PLAN_ASSETS.operationsPort}
-              alt="Port Autonome de Douala commercial gateway served by Atsama Dev operational software"
+              src={BUSINESS_PLAN_ASSETS.opsCnpsTower}
+              alt="CNPS Institutional Tower in Bonanjo, Douala representing disciplined execution workflows"
               caption={sec7.imageCaption}
-              aspectClass="aspect-[16/9]"
+              aspectClass="aspect-[3/4]"
+              variant="arch"
+              className="mx-auto max-w-[260px]"
             />
           </div>
         </div>
 
-        {/* 08. Organizational Structure & Flagship School App Visual */}
+        {/* 08. Organizational Structure & Real Douala School Campus */}
         <div className="mt-16 pt-12 border-t border-[#DED8CB]">
           <SectionHeading index={sec8.index} kicker={sec8.kicker} title={sec8.title} />
 
@@ -688,26 +858,34 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
                 ))}
               </div>
 
-              <div className="space-y-3">
-                {sec8.roles.map((r) => (
-                  <div
-                    key={r.role}
-                    className="border border-[#E5E0D5] bg-white p-5"
-                  >
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
-                      <span className="font-semibold text-[#0369A1]">{r.stage}</span>
-                      <span className="font-mono font-semibold text-[#18222F]">
-                        {r.compensation}
+              <div className="space-y-3.5">
+                {sec8.roles.map((r, idx) => {
+                  const RoleIcon = idx === 0 ? Crown : idx === 1 ? Code2 : Briefcase;
+                  return (
+                    <div
+                      key={r.role}
+                      className="flex items-start gap-4 rounded-3xl border border-[#E5E0D5] bg-white p-5 shadow-xs"
+                    >
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F0F8FC] text-[#0369A1]">
+                        <RoleIcon className="h-4.5 w-4.5" aria-hidden="true" />
                       </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                          <span className="font-semibold text-[#0369A1]">{r.stage}</span>
+                          <span className="font-mono font-semibold text-[#18222F]">
+                            {r.compensation}
+                          </span>
+                        </div>
+                        <h4 className="mt-1 font-serif text-lg font-semibold text-[#18222F]">
+                          {r.role}
+                        </h4>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#475467]">
+                          {r.scope}
+                        </p>
+                      </div>
                     </div>
-                    <h4 className="mt-1.5 font-serif text-lg font-semibold text-[#18222F]">
-                      {r.role}
-                    </h4>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#475467]">
-                      {r.scope}
-                    </p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
@@ -716,41 +894,44 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
                 src={BUSINESS_PLAN_ASSETS.schoolAppShowcase}
                 alt="Lycée de New-Bell campus buildings in Douala, Cameroon representing private and public schools served by the School Management App"
                 caption={sec8.schoolAppCaption}
-                aspectClass="aspect-[4/3]"
+                aspectClass="aspect-[3/2]"
+                variant="wave-card"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 09. FINANCIAL PROJECTIONS */}
-      <section id="financial-projections" className="print-break-before border-b border-[#DED8CB] py-16 lg:py-20">
+      <CurvedSectionDivider />
+
+      {/* 09. FINANCIAL PROJECTIONS — WITH RED COST OF PRODUCTION HIGHLIGHT */}
+      <section id="financial-projections" className="print-break-before py-16 lg:py-20">
         <SectionHeading index={sec9.index} kicker={sec9.kicker} title={sec9.title} />
 
-        {/* 9.1 Capital Requirements */}
+        {/* 9.1 Capital Requirements (Initial Setup & Production Cost Outlay in Red) */}
         <div className="space-y-6">
           <div>
-            <h3 className="font-serif text-2xl font-semibold text-[#18222F]">
+            <h3 className="font-serif text-2xl font-semibold text-[#991B1B]">
               {sec9.sub91.title}
             </h3>
             <p className="mt-1 text-sm text-[#475467]">{sec9.sub91.subtitle}</p>
           </div>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="overflow-x-auto border border-[#E5E0D5] bg-white lg:col-span-7">
+            <div className="overflow-x-auto rounded-3xl border border-[#FECACA] bg-white shadow-xs lg:col-span-7">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E5E0D5] bg-[#FBF9F5] text-xs uppercase tracking-wider text-[#5C6672]">
-                    <th className="px-5 py-3 font-semibold">{sec9.sub91.headers.item}</th>
-                    <th className="px-5 py-3 text-right font-semibold">{sec9.sub91.headers.cost}</th>
-                    <th className="px-5 py-3 font-semibold">{sec9.sub91.headers.purpose}</th>
+                  <tr className="border-b border-[#FECACA] bg-[#FEF2F2] text-xs uppercase tracking-wider text-[#991B1B]">
+                    <th className="px-5 py-3.5 font-semibold">{sec9.sub91.headers.item}</th>
+                    <th className="px-5 py-3.5 text-right font-semibold">{sec9.sub91.headers.cost}</th>
+                    <th className="px-5 py-3.5 font-semibold">{sec9.sub91.headers.purpose}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECE7DC]">
+                <tbody className="divide-y divide-[#FEE2E2]">
                   {sec9.sub91.items.map((row) => (
                     <tr key={row.item}>
                       <td className="px-5 py-3 font-medium text-[#18222F]">{row.item}</td>
-                      <td className="px-5 py-3 text-right font-mono font-semibold text-[#18222F] tabular-nums whitespace-nowrap">
+                      <td className="px-5 py-3 text-right font-mono font-semibold text-[#B91C1C] tabular-nums whitespace-nowrap">
                         {row.costLabel}
                       </td>
                       <td className="px-5 py-3 text-xs leading-relaxed text-[#475467]">
@@ -760,9 +941,9 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
                   ))}
                 </tbody>
                 <tfoot>
-                  <tr className="border-t-2 border-[#18222F] bg-[#F4F0E8] font-semibold">
-                    <td className="px-5 py-3.5 text-[#18222F]">{sec9.sub91.totalLabel}</td>
-                    <td className="px-5 py-3.5 text-right font-mono text-[#0369A1] tabular-nums whitespace-nowrap">
+                  <tr className="border-t-2 border-[#B91C1C] bg-[#FEE2E2] font-semibold">
+                    <td className="px-5 py-3.5 text-[#7F1D1D]">{sec9.sub91.totalLabel}</td>
+                    <td className="px-5 py-3.5 text-right font-mono text-[#B91C1C] tabular-nums whitespace-nowrap">
                       {sec9.sub91.totalValue}
                     </td>
                     <td className="px-5 py-3.5" />
@@ -790,7 +971,7 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
             {sec9.sub92.streams.map((stream) => (
               <div
                 key={stream.label}
-                className="border border-[#E5E0D5] bg-white p-6"
+                className="rounded-3xl border border-[#E5E0D5] bg-white p-6 shadow-xs"
               >
                 <div className="flex items-baseline justify-between gap-4 border-b border-[#ECE7DC] pb-3">
                   <h4 className="font-serif text-lg font-semibold text-[#18222F]">
@@ -816,7 +997,7 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
           <RevenueAndProfitChart streams={sec9.sub92.streams} language={language} />
         </div>
 
-        {/* 9.3 Profitability Analysis */}
+        {/* 9.3 Profitability Analysis — RED COST OF PRODUCTION BLOCK */}
         <div className="mt-14 space-y-6 border-t border-[#DED8CB] pt-12">
           <div>
             <h3 className="font-serif text-2xl font-semibold text-[#18222F]">
@@ -826,64 +1007,64 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="border border-[#E5E0D5] bg-white p-6 lg:col-span-7">
-              <div className="space-y-6">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#5C6672]">
-                    {sec9.sub93.expenditureTitle}
-                  </p>
-                  <dl className="mt-3 divide-y divide-[#ECE7DC] text-sm">
-                    {sec9.sub93.expenditureRows.map((row) => (
-                      <div key={row.label} className="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt className="text-[#475467]">{row.label}</dt>
-                        <dd className="font-mono font-medium text-[#18222F] tabular-nums whitespace-nowrap">
-                          {row.amount}
-                        </dd>
-                      </div>
-                    ))}
-                    <div className="flex items-baseline justify-between gap-4 py-3 font-semibold text-[#18222F]">
-                      <dt>{sec9.sub93.totalSpentLabel}</dt>
-                      <dd className="font-mono tabular-nums whitespace-nowrap">
-                        {sec9.sub93.totalSpentValue}
+            <div className="space-y-6 rounded-3xl border border-[#E5E0D5] bg-white p-6 shadow-xs lg:col-span-7">
+              {/* COST OF PRODUCTION / TOTAL EXPENDITURE — STRICTLY RED */}
+              <div className="rounded-2xl border-2 border-[#EF4444] bg-gradient-to-br from-[#FEF2F2] to-[#FFF1F2] p-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#B91C1C]">
+                  {sec9.sub93.expenditureTitle}
+                </p>
+                <dl className="mt-3 divide-y divide-[#FECACA] text-sm">
+                  {sec9.sub93.expenditureRows.map((row) => (
+                    <div key={row.label} className="flex items-baseline justify-between gap-4 py-2.5">
+                      <dt className="text-[#7F1D1D]">{row.label}</dt>
+                      <dd className="font-mono font-semibold text-[#B91C1C] tabular-nums whitespace-nowrap">
+                        {row.amount}
                       </dd>
                     </div>
-                  </dl>
-                </div>
+                  ))}
+                  <div className="flex items-baseline justify-between gap-4 pt-3 text-base font-bold text-[#991B1B]">
+                    <dt>{sec9.sub93.totalSpentLabel}</dt>
+                    <dd className="font-mono tabular-nums whitespace-nowrap text-[#DC2626]">
+                      {sec9.sub93.totalSpentValue}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
 
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#5C6672]">
-                    {sec9.sub93.revenueTitle}
-                  </p>
-                  <dl className="mt-3 divide-y divide-[#ECE7DC] text-sm">
-                    {sec9.sub93.revenueRows.map((row) => (
-                      <div key={row.label} className="flex items-baseline justify-between gap-4 py-2.5">
-                        <dt className="text-[#475467]">{row.label}</dt>
-                        <dd className="font-mono font-medium text-[#18222F] tabular-nums whitespace-nowrap">
-                          {row.amount}
-                        </dd>
-                      </div>
-                    ))}
-                    <div className="flex items-baseline justify-between gap-4 py-3 font-semibold text-[#18222F]">
-                      <dt>{sec9.sub93.totalGainedLabel}</dt>
-                      <dd className="font-mono tabular-nums whitespace-nowrap">
-                        {sec9.sub93.totalGainedValue}
+              {/* TOTAL REVENUE */}
+              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#5C6672]">
+                  {sec9.sub93.revenueTitle}
+                </p>
+                <dl className="mt-3 divide-y divide-[#E2E8F0] text-sm">
+                  {sec9.sub93.revenueRows.map((row) => (
+                    <div key={row.label} className="flex items-baseline justify-between gap-4 py-2.5">
+                      <dt className="text-[#475467]">{row.label}</dt>
+                      <dd className="font-mono font-medium text-[#18222F] tabular-nums whitespace-nowrap">
+                        {row.amount}
                       </dd>
                     </div>
-                  </dl>
-                </div>
+                  ))}
+                  <div className="flex items-baseline justify-between gap-4 pt-3 font-semibold text-[#18222F]">
+                    <dt>{sec9.sub93.totalGainedLabel}</dt>
+                    <dd className="font-mono tabular-nums whitespace-nowrap">
+                      {sec9.sub93.totalGainedValue}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
 
-                <div className="flex items-baseline justify-between gap-4 border-t-2 border-[#18222F] bg-[#F0F8FC] p-4">
-                  <span className="font-serif text-lg font-semibold text-[#18222F]">
-                    {sec9.sub93.netProfitLabel}
-                  </span>
-                  <span className="font-mono text-xl font-semibold text-[#0369A1] tabular-nums whitespace-nowrap">
-                    {sec9.sub93.netProfitValue}
-                  </span>
-                </div>
+              <div className="flex items-baseline justify-between gap-4 rounded-2xl border-2 border-[#0369A1] bg-[#F0F8FC] p-5">
+                <span className="font-serif text-lg font-semibold text-[#18222F]">
+                  {sec9.sub93.netProfitLabel}
+                </span>
+                <span className="font-mono text-xl font-bold text-[#0369A1] tabular-nums whitespace-nowrap">
+                  {sec9.sub93.netProfitValue}
+                </span>
               </div>
             </div>
 
-            <div className="border border-[#18222F] bg-[#18222F] p-6 text-white lg:col-span-5">
+            <div className="rounded-3xl border border-[#18222F] bg-[#18222F] p-6 text-white shadow-sm lg:col-span-5">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#7DD3FC]">
                 {sec9.sub93.plainEnglishTitle}
               </p>
@@ -911,7 +1092,7 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
             {sec9.sub94.narratives.map((text, idx) => (
               <p
                 key={idx}
-                className="border border-[#E5E0D5] bg-white p-5 text-sm leading-relaxed text-[#344054]"
+                className="rounded-2xl border border-[#E5E0D5] bg-white p-5 text-sm leading-relaxed text-[#344054]"
               >
                 {text}
               </p>
@@ -930,19 +1111,22 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
               src={BUSINESS_PLAN_ASSETS.financeWouri}
               alt="The Wouri Bridge in Douala linking Bonaberi to Akwa and Deïdo commercial hubs"
               caption={sec9.imageCaption}
-              aspectClass="aspect-[21/9]"
+              aspectClass="aspect-[19/10]"
+              variant="wave-card"
             />
           </div>
         </div>
       </section>
 
+      <CurvedSectionDivider flip />
+
       {/* 10. RISK ASSESSMENT & MITIGATION */}
-      <section className="print-break-before border-b border-[#DED8CB] py-16 lg:py-20">
+      <section className="print-break-before py-16 lg:py-20">
         <SectionHeading index={sec10.index} kicker={sec10.kicker} title={sec10.title} />
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          <div className="overflow-x-auto border border-[#E5E0D5] bg-white lg:col-span-8">
-            <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+          <div className="overflow-x-auto rounded-3xl border border-[#E5E0D5] bg-white shadow-xs lg:col-span-7">
+            <table className="w-full min-w-[480px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-[#E5E0D5] bg-[#FBF9F5] text-xs uppercase tracking-wider text-[#5C6672]">
                   <th className="px-5 py-3.5 font-semibold">{sec10.headers.risk}</th>
@@ -951,77 +1135,110 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#ECE7DC]">
-                {sec10.items.map((item) => (
-                  <tr key={item.risk}>
-                    <td className="px-5 py-4 font-semibold text-[#18222F]">{item.risk}</td>
-                    <td className="px-5 py-4 font-mono text-xs text-[#475467]">
-                      {item.level}
-                    </td>
-                    <td className="px-5 py-4 leading-relaxed text-[#344054]">
-                      {item.mitigation}
-                    </td>
-                  </tr>
-                ))}
+                {sec10.items.map((item, idx) => {
+                  const RiskIcon = RISK_ICONS[idx % RISK_ICONS.length];
+                  return (
+                    <tr key={item.risk}>
+                      <td className="px-5 py-4 font-semibold text-[#18222F]">
+                        <span className="inline-flex items-center gap-2">
+                          <RiskIcon className="h-4 w-4 shrink-0 text-[#0369A1]" aria-hidden="true" />
+                          <span>{item.risk}</span>
+                        </span>
+                      </td>
+                      <td className="px-5 py-4 font-mono text-xs font-semibold text-[#B91C1C]">
+                        {item.level}
+                      </td>
+                      <td className="px-5 py-4 leading-relaxed text-[#344054]">
+                        {item.mitigation}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
 
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-5">
             <EditorialImage
-              src={BUSINESS_PLAN_ASSETS.devledgerQr}
-              alt="DevLedger Admin QR verification and database integrity control screen"
+              src={BUSINESS_PLAN_ASSETS.riskPalaisJustice}
+              alt="Modern municipal institutional building in Douala representing formal client contracts and IP protection"
               caption={sec10.imageCaption}
-              aspectClass="aspect-[4/3]"
+              aspectClass="aspect-[16/9]"
+              variant="wave-card"
             />
           </div>
         </div>
       </section>
 
+      <CurvedSectionDivider />
+
       {/* 11. IMPLEMENTATION TIMELINE - FIRST 90 DAYS */}
       <section id="roadmap" className="py-16 lg:py-20">
         <SectionHeading index={sec11.index} kicker={sec11.kicker} title={sec11.title} />
 
-        <div className="mb-8">
+        <div className="mb-10">
           <EditorialImage
             src={BUSINESS_PLAN_ASSETS.roadmapAirport}
             alt="Douala International Airport gateway symbolizing regional expansion from Yassa across Cameroon"
             caption={sec11.imageCaption}
-            aspectClass="aspect-[21/9]"
+            aspectClass="aspect-[4/3]"
+            variant="wave-card"
+            className="mx-auto max-w-2xl"
           />
         </div>
 
+        {/* Connected Circular Milestone Arc (Desktop) */}
+        <svg viewBox="0 0 900 32" className="mb-2 hidden w-full md:block" aria-hidden="true">
+          <path
+            d="M 140 16 Q 300 4 450 16 T 760 16"
+            fill="none"
+            stroke="#0369A1"
+            strokeWidth="2"
+            strokeDasharray="6 4"
+          />
+          <circle cx="140" cy="16" r="6" fill="#18222F" />
+          <circle cx="450" cy="16" r="6" fill="#0369A1" />
+          <circle cx="760" cy="16" r="6" fill="#0EA5E9" />
+        </svg>
+
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {sec11.phases.map((phase) => (
-            <article
-              key={phase.phase}
-              className="flex flex-col justify-between border border-[#E5E0D5] bg-white p-6"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-mono font-semibold text-[#0369A1]">
-                    {phase.phase}
-                  </span>
-                  <span className="font-mono text-[#5C6672]">{phase.days}</span>
+          {sec11.phases.map((phase, pIdx) => {
+            const Icon = ROADMAP_ICONS[pIdx % ROADMAP_ICONS.length];
+            return (
+              <article
+                key={phase.phase}
+                className="flex flex-col justify-between rounded-3xl border border-[#E5E0D5] bg-white p-6 shadow-xs"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="flex items-center gap-2 font-mono font-semibold text-[#0369A1]">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F0F8FC] text-[#0369A1]">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      {phase.phase}
+                    </span>
+                    <span className="font-mono text-[#5C6672]">{phase.days}</span>
+                  </div>
+                  <h3 className="mt-3 font-serif text-xl font-semibold text-[#18222F]">
+                    {phase.title}
+                  </h3>
+                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#475467]">
+                    {phase.actions.map((act, idx) => (
+                      <li
+                        key={idx}
+                        className="border-t border-[#F0ECE3] pt-2.5 first:border-t-0 first:pt-0"
+                      >
+                        {act}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="mt-2 font-serif text-xl font-semibold text-[#18222F]">
-                  {phase.title}
-                </h3>
-                <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#475467]">
-                  {phase.actions.map((act, idx) => (
-                    <li
-                      key={idx}
-                      className="border-t border-[#F0ECE3] pt-2.5 first:border-t-0 first:pt-0"
-                    >
-                      {act}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <p className="mt-5 border-t border-[#DED8CB] pt-3 font-mono text-xs font-semibold text-[#18222F]">
-                {phase.target}
-              </p>
-            </article>
-          ))}
+                <p className="mt-5 rounded-xl bg-[#F0F8FC] px-3 py-2 font-mono text-xs font-semibold text-[#0369A1]">
+                  {phase.target}
+                </p>
+              </article>
+            );
+          })}
         </div>
       </section>
     </div>

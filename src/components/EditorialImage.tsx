@@ -8,6 +8,7 @@ interface EditorialImageProps {
   aspectClass?: string;
   objectPosition?: string;
   objectFit?: 'object-cover' | 'object-contain';
+  variant?: 'rounded' | 'arch' | 'wave-card';
   className?: string;
 }
 
@@ -18,14 +19,22 @@ export function EditorialImage({
   aspectClass = 'aspect-[16/9]',
   objectPosition = 'object-center',
   objectFit = 'object-cover',
+  variant = 'rounded',
   className = '',
 }: EditorialImageProps) {
   const [hasError, setHasError] = useState(false);
 
+  const shapeClass =
+    variant === 'arch'
+      ? 'rounded-t-[140px] rounded-b-3xl'
+      : variant === 'wave-card'
+      ? 'rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-xl rounded-bl-xl'
+      : 'rounded-2xl';
+
   return (
     <figure className={`m-0 ${className}`}>
       <div
-        className={`relative overflow-hidden border border-[#E5E0D5] bg-[#F3EFE8] ${aspectClass}`}
+        className={`relative overflow-hidden border border-[#DED8CB] bg-[#EFEAE0] shadow-xs ${shapeClass} ${aspectClass}`}
       >
         {!hasError ? (
           <img
@@ -33,7 +42,7 @@ export function EditorialImage({
             alt={alt}
             referrerPolicy="no-referrer"
             onError={() => setHasError(true)}
-            className={`h-full w-full ${objectFit} ${objectPosition}`}
+            className={`block h-full w-full ${objectFit} ${objectPosition}`}
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#F3EFE8] to-[#E6E0D3] p-6 text-center text-[#5C6672]">

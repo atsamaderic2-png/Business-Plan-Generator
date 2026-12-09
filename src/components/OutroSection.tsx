@@ -1,6 +1,8 @@
-import { ArrowUpRight, Download, Mail, Printer } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Download, Mail, Printer, QrCode } from 'lucide-react';
 import { BusinessPlanContent, Language } from '../types/businessPlan';
 import { BUSINESS_PLAN_ASSETS } from '../data/businessPlanData';
+import { PORTFOLIO_URL, generateQrDataUrl } from '../utils/qrAndFlyer';
 import { EditorialImage } from './EditorialImage';
 
 interface OutroSectionProps {
@@ -19,20 +21,56 @@ export function OutroSection({
   generatingLang,
 }: OutroSectionProps) {
   const { outro, appendix, meta, toolbar } = content;
+  const [qrUrl, setQrUrl] = useState<string>('');
+
+  useEffect(() => {
+    let active = true;
+    generateQrDataUrl(PORTFOLIO_URL, '#18222F', '#FFFFFF', 320).then((url) => {
+      if (active) setQrUrl(url);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const exhibitAssets = [
+    {
+      src: BUSINESS_PLAN_ASSETS.visitCardBack,
+      aspect: 'aspect-[4/3]',
+    },
+    {
+      src: BUSINESS_PLAN_ASSETS.devledgerQr,
+      aspect: 'aspect-[9/8]',
+    },
+    {
+      src: BUSINESS_PLAN_ASSETS.schoolIdQr,
+      aspect: 'aspect-[4/3]',
+    },
+  ];
 
   return (
-    <footer className="print-break-before border-t border-[#18222F] bg-[#18222F] text-white">
+    <footer className="print-break-before relative bg-[#18222F] text-white">
+      {/* Curved Wave Entering Outro */}
+      <div className="bg-[#FBF9F5]" aria-hidden="true">
+        <svg viewBox="0 0 1440 56" preserveAspectRatio="none" className="block h-10 w-full">
+          <path d="M0,24 C420,62 960,-6 1440,34 L1440,56 L0,56 Z" fill="#18222F" />
+        </svg>
+      </div>
+
       {/* Outro Hero Banner & Closing Mandate */}
-      <div className="mx-auto max-w-[1200px] px-6 py-16 lg:py-20">
-        <div className="mb-10 border-b border-white/15 pb-6">
-          <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.14em] text-[#7DD3FC]">
-            <span className="font-mono font-semibold">{outro.index}</span>
-            <span aria-hidden="true">/</span>
-            <span>{outro.kicker}</span>
+      <div className="mx-auto max-w-[1200px] px-6 py-14 lg:py-20">
+        <div className="mb-10 flex items-center gap-4 border-b border-white/15 pb-6">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#7DD3FC]/40 bg-white/10 font-mono text-sm font-bold text-[#7DD3FC]">
+            {outro.index}
           </div>
-          <h2 className="mt-2.5 font-serif text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            {outro.title}
-          </h2>
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#7DD3FC]">
+              {outro.kicker}
+            </p>
+            <h2 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              {outro.title}
+            </h2>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
@@ -43,14 +81,19 @@ export function OutroSection({
               ))}
             </div>
 
-            <div className="border-t border-b border-white/20 py-6">
-              <blockquote className="font-serif text-2xl italic leading-relaxed text-white">
+            <div className="rounded-3xl border border-[#34D399]/30 bg-gradient-to-br from-white/5 to-[#0F766E]/20 px-6 py-5">
+              <blockquote className="font-serif text-xl italic leading-relaxed text-white sm:text-2xl">
                 {outro.closingQuote}
               </blockquote>
+              <p className="font-cursive mt-2.5 text-2xl font-bold text-[#6EE7B7]">
+                {language === 'fr'
+                  ? 'Bâtir l’avenir numérique du Cameroun, une entreprise à la fois.'
+                  : 'Building Cameroon’s digital future, one business at a time.'}
+              </p>
             </div>
 
             {/* Official Founder Authorization Lockup: Logo, Signature & Studio Stamp */}
-            <div className="border border-white/25 bg-white p-5 text-[#18222F]">
+            <div className="rounded-3xl border border-white/25 bg-white p-5 text-[#18222F] shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E0D5] pb-3">
                 <div className="h-10 w-24 overflow-hidden">
                   <img
@@ -102,13 +145,14 @@ export function OutroSection({
             <EditorialImage
               src={BUSINESS_PLAN_ASSETS.outroHorizon}
               alt="Port of Douala harbor and city horizon overlooking the Wouri in Cameroon"
-              aspectClass="aspect-[16/9]"
+              aspectClass="aspect-[4/3]"
+              variant="wave-card"
               className="[&_figcaption]:text-slate-300 [&_div]:border-white/15"
               caption={outro.horizonCaption}
             />
 
             {/* PDF Export Action Box inside Outro */}
-            <div className="no-print border border-white/20 bg-white/5 p-6">
+            <div className="no-print rounded-3xl border border-white/20 bg-white/5 p-6">
               <h3 className="font-serif text-xl font-semibold text-white">
                 {outro.ctaHeadline}
               </h3>
@@ -119,7 +163,7 @@ export function OutroSection({
                   type="button"
                   onClick={() => onDownloadPdf('en')}
                   disabled={generatingLang !== null}
-                  className={`inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] ${
+                  className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] ${
                     language === 'en'
                       ? 'bg-[#38BDF8] text-[#0F172A] hover:bg-[#7DD3FC]'
                       : 'border border-white/25 bg-transparent text-white hover:bg-white/10'
@@ -133,7 +177,7 @@ export function OutroSection({
                   type="button"
                   onClick={() => onDownloadPdf('fr')}
                   disabled={generatingLang !== null}
-                  className={`inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] ${
+                  className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] ${
                     language === 'fr'
                       ? 'bg-[#38BDF8] text-[#0F172A] hover:bg-[#7DD3FC]'
                       : 'border border-white/25 bg-transparent text-white hover:bg-white/10'
@@ -146,7 +190,7 @@ export function OutroSection({
                 <button
                   type="button"
                   onClick={onPrint}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-white/25 px-4 py-2 text-xs font-medium text-slate-200 transition-colors hover:bg-white/10 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC]"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/25 px-4 py-2 text-xs font-medium text-slate-200 transition-colors hover:bg-white/10 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC]"
                 >
                   <Printer className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{toolbar.printView}</span>
@@ -162,9 +206,9 @@ export function OutroSection({
             {appendix.title}
           </h3>
 
-          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Appendix A */}
-            <div className="border border-white/15 bg-white/5 p-6 lg:col-span-6">
+            <div className="rounded-3xl border border-white/15 bg-white/5 p-6 lg:col-span-5">
               <h4 className="font-serif text-lg font-semibold text-[#7DD3FC]">
                 {appendix.appA.title}
               </h4>
@@ -181,7 +225,7 @@ export function OutroSection({
             </div>
 
             {/* Appendix B */}
-            <div className="border border-white/15 bg-white/5 p-6 lg:col-span-3">
+            <div className="rounded-3xl border border-white/15 bg-white/5 p-6 lg:col-span-3">
               <h4 className="font-serif text-lg font-semibold text-[#7DD3FC]">
                 {appendix.appB.title}
               </h4>
@@ -213,8 +257,8 @@ export function OutroSection({
               </div>
             </div>
 
-            {/* Appendix C */}
-            <div className="border border-white/15 bg-white/5 p-6 lg:col-span-3">
+            {/* Appendix C: Contact & Official Social Pages (Atsama Deric) */}
+            <div className="rounded-3xl border border-white/15 bg-white/5 p-6 lg:col-span-4">
               <h4 className="font-serif text-lg font-semibold text-[#7DD3FC]">
                 {appendix.appC.title}
               </h4>
@@ -239,7 +283,113 @@ export function OutroSection({
                     </a>
                   </dd>
                 </div>
+                <div className="border-t border-white/10 pt-3">
+                  <dt className="text-xs text-slate-400">
+                    {language === 'fr' ? 'Réseaux Officiels (Atsama Deric)' : 'Official Pages (Atsama Deric)'}
+                  </dt>
+                  <dd className="mt-2 grid grid-cols-1 gap-2 text-xs text-slate-200">
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm bg-[#0A66C2] text-[10px] font-bold text-white">in</span>
+                      <span>LinkedIn: <strong className="text-white">Atsama Deric</strong></span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm bg-[#DC2626] text-[9px] font-bold text-white">▶</span>
+                      <span>YouTube: <strong className="text-white">Atsama Deric</strong></span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1877F2] text-[11px] font-bold text-white">f</span>
+                      <span>Facebook: <strong className="text-white">Atsama Deric</strong></span>
+                    </div>
+                  </dd>
+                </div>
               </dl>
+            </div>
+          </div>
+
+          {/* Appendix D: Official Visual Attachments & Scannable Portfolio QR Exhibit */}
+          <div className="mt-12 border-t border-white/15 pt-10">
+            <div className="mb-6">
+              <h4 className="font-serif text-xl font-semibold text-[#7DD3FC]">
+                {appendix.appD.title}
+              </h4>
+              <p className="mt-1 text-sm text-slate-300">{appendix.appD.subtitle}</p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {appendix.appD.exhibits.map((ex, idx) => {
+                if (idx < 3) {
+                  const media = exhibitAssets[idx];
+                  return (
+                    <article
+                      key={ex.code}
+                      className="flex flex-col justify-between rounded-3xl border border-white/15 bg-white/5 p-4"
+                    >
+                      <div>
+                        <EditorialImage
+                          src={media.src}
+                          alt={ex.title}
+                          aspectClass={media.aspect}
+                          variant="rounded"
+                          className="[&_div]:border-white/20"
+                        />
+                        <p className="mt-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#7DD3FC]">
+                          {ex.code}
+                        </p>
+                        <h5 className="mt-1 font-serif text-base font-semibold text-white">
+                          {ex.title}
+                        </h5>
+                        <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                          {ex.caption}
+                        </p>
+                      </div>
+                    </article>
+                  );
+                }
+
+                // Exhibit D4: Dynamic Live Portfolio QR Credential Pass
+                return (
+                  <article
+                    key={ex.code}
+                    className="flex flex-col justify-between rounded-3xl border border-[#38BDF8]/40 bg-white p-5 text-[#18222F]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0369A1]">
+                          {ex.code}
+                        </span>
+                        <QrCode className="h-4 w-4 text-[#0369A1]" aria-hidden="true" />
+                      </div>
+                      <h5 className="mt-1 font-serif text-base font-semibold text-[#18222F]">
+                        {ex.title}
+                      </h5>
+
+                      <a
+                        href={PORTFOLIO_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-3 flex flex-col items-center rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 transition-transform hover:scale-[1.02]"
+                      >
+                        {qrUrl ? (
+                          <img
+                            src={qrUrl}
+                            alt="Scannable QR linking directly to https://atsama-dr.vercel.app/#work"
+                            className="h-32 w-32 object-contain"
+                          />
+                        ) : (
+                          <div className="h-32 w-32 bg-slate-200" />
+                        )}
+                        <span className="mt-2 font-mono text-[10px] font-semibold text-[#0369A1]">
+                          atsama-dr.vercel.app/#work
+                        </span>
+                      </a>
+
+                      <p className="mt-3 text-xs leading-relaxed text-[#475467]">
+                        {ex.caption}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
 

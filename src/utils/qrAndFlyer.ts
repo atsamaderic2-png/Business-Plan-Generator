@@ -351,16 +351,20 @@ export async function renderPromotionalFlyerDataUrl(
   );
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = 'bold 40px monospace';
-  ctx.fillText(`WhatsApp : ${WHATSAPP_DISPLAY}`, 72, 1474);
+  ctx.font = 'bold 38px monospace';
+  ctx.fillText(`WhatsApp : ${WHATSAPP_DISPLAY}`, 72, 1466);
 
   ctx.fillStyle = '#CBD5E1';
-  ctx.font = '26px sans-serif';
-  ctx.fillText('Email : atsamaderic2@gmail.com  ·  Yassa, Douala', 72, 1522);
+  ctx.font = '24px sans-serif';
+  ctx.fillText('Email : atsamaderic2@gmail.com  ·  Yassa, Douala', 72, 1506);
+
+  ctx.fillStyle = '#6EE7B7';
+  ctx.font = 'bold 21px sans-serif';
+  ctx.fillText('LinkedIn · YouTube · Facebook : Atsama Deric', 72, 1540);
 
   ctx.fillStyle = '#7DD3FC';
-  ctx.font = 'bold 23px monospace';
-  ctx.fillText('https://atsama-dr.vercel.app/#work', 72, 1564);
+  ctx.font = 'bold 21px monospace';
+  ctx.fillText('https://atsama-dr.vercel.app/#work', 72, 1574);
 
   // Crisp White QR Card Dock on Bottom Right
   roundRectPath(ctx, w - 282, 1372, 210, 206, 22);
