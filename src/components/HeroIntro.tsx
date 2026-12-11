@@ -1,4 +1,4 @@
-import { Download, Printer, Globe } from 'lucide-react';
+import { CreditCard, Download, FileText, Printer, Globe, Sparkles } from 'lucide-react';
 import { BusinessPlanContent, Language } from '../types/businessPlan';
 import { BUSINESS_PLAN_ASSETS } from '../data/businessPlanData';
 
@@ -7,8 +7,14 @@ interface HeroIntroProps {
   language: Language;
   onLanguageChange: (lang: Language) => void;
   onDownloadPdf: (lang: Language) => void;
+  onDownloadContract: (lang: Language) => void;
+  onDownloadVisitCard: (lang: Language) => void;
+  onDownloadFlyer: (lang: Language) => void;
   onPrint: () => void;
   generatingLang: Language | null;
+  generatingContractLang: Language | null;
+  generatingVisitCardLang: Language | null;
+  generatingFlyerLang: Language | null;
 }
 
 export function HeroIntro({
@@ -16,8 +22,14 @@ export function HeroIntro({
   language,
   onLanguageChange,
   onDownloadPdf,
+  onDownloadContract,
+  onDownloadVisitCard,
+  onDownloadFlyer,
   onPrint,
   generatingLang,
+  generatingContractLang,
+  generatingVisitCardLang,
+  generatingFlyerLang,
 }: HeroIntroProps) {
   const { meta, hero, toolbar } = content;
 
@@ -88,6 +100,126 @@ export function HeroIntro({
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{generatingLang === 'fr' ? toolbar.generating : toolbar.downloadFr}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onDownloadContract('en')}
+              disabled={generatingContractLang !== null}
+              className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
+                language === 'en'
+                  ? 'border-[#0F766E] bg-[#0F766E] text-white hover:bg-[#115E59]'
+                  : 'border-[#0F766E]/40 bg-white text-[#0F766E] hover:border-[#0F766E]'
+              } disabled:cursor-wait disabled:opacity-60`}
+            >
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>
+                {generatingContractLang === 'en'
+                  ? toolbar.generating
+                  : language === 'fr'
+                    ? 'Contrat (EN)'
+                    : 'Contract (EN)'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onDownloadContract('fr')}
+              disabled={generatingContractLang !== null}
+              className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
+                language === 'fr'
+                  ? 'border-[#0F766E] bg-[#0F766E] text-white hover:bg-[#115E59]'
+                  : 'border-[#0F766E]/40 bg-white text-[#0F766E] hover:border-[#0F766E]'
+              } disabled:cursor-wait disabled:opacity-60`}
+            >
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>
+                {generatingContractLang === 'fr'
+                  ? toolbar.generating
+                  : language === 'fr'
+                    ? 'Contrat (FR)'
+                    : 'Contract (FR)'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onDownloadVisitCard('en')}
+              disabled={generatingVisitCardLang !== null}
+              className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] ${
+                language === 'en'
+                  ? 'border-[#18222F] bg-[#18222F] text-white hover:bg-[#0F172A]'
+                  : 'border-[#18222F]/35 bg-white text-[#18222F] hover:border-[#18222F]'
+              } disabled:cursor-wait disabled:opacity-60`}
+            >
+              <CreditCard className={`h-3.5 w-3.5 ${language === 'en' ? 'text-[#7DD3FC]' : 'text-[#0369A1]'}`} aria-hidden="true" />
+              <span>
+                {generatingVisitCardLang === 'en'
+                  ? toolbar.generating
+                  : language === 'fr'
+                    ? 'Carte Visite (EN)'
+                    : 'Visit Card (EN)'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onDownloadVisitCard('fr')}
+              disabled={generatingVisitCardLang !== null}
+              className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] ${
+                language === 'fr'
+                  ? 'border-[#18222F] bg-[#18222F] text-white hover:bg-[#0F172A]'
+                  : 'border-[#18222F]/35 bg-white text-[#18222F] hover:border-[#18222F]'
+              } disabled:cursor-wait disabled:opacity-60`}
+            >
+              <CreditCard className={`h-3.5 w-3.5 ${language === 'fr' ? 'text-[#7DD3FC]' : 'text-[#0369A1]'}`} aria-hidden="true" />
+              <span>
+                {generatingVisitCardLang === 'fr'
+                  ? toolbar.generating
+                  : language === 'fr'
+                    ? 'Carte Visite (FR)'
+                    : 'Visit Card (FR)'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onDownloadFlyer('en')}
+              disabled={generatingFlyerLang !== null}
+              className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309] ${
+                language === 'en'
+                  ? 'border-[#B45309] bg-[#B45309] text-white hover:bg-[#92400E]'
+                  : 'border-[#B45309]/40 bg-white text-[#92400E] hover:border-[#B45309]'
+              } disabled:cursor-wait disabled:opacity-60`}
+            >
+              <Sparkles className={`h-3.5 w-3.5 ${language === 'en' ? 'text-[#FDE68A]' : 'text-[#B45309]'}`} aria-hidden="true" />
+              <span>
+                {generatingFlyerLang === 'en'
+                  ? toolbar.generating
+                  : language === 'fr'
+                    ? 'Flyer (EN)'
+                    : 'Flyer (EN)'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onDownloadFlyer('fr')}
+              disabled={generatingFlyerLang !== null}
+              className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309] ${
+                language === 'fr'
+                  ? 'border-[#B45309] bg-[#B45309] text-white hover:bg-[#92400E]'
+                  : 'border-[#B45309]/40 bg-white text-[#92400E] hover:border-[#B45309]'
+              } disabled:cursor-wait disabled:opacity-60`}
+            >
+              <Sparkles className={`h-3.5 w-3.5 ${language === 'fr' ? 'text-[#FDE68A]' : 'text-[#B45309]'}`} aria-hidden="true" />
+              <span>
+                {generatingFlyerLang === 'fr'
+                  ? toolbar.generating
+                  : language === 'fr'
+                    ? 'Flyer (FR)'
+                    : 'Flyer (FR)'}
+              </span>
             </button>
 
             <button
