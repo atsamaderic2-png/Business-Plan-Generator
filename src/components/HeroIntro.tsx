@@ -1,7 +1,6 @@
 import { Download, Printer, Globe } from 'lucide-react';
 import { BusinessPlanContent, Language } from '../types/businessPlan';
 import { BUSINESS_PLAN_ASSETS } from '../data/businessPlanData';
-import { EditorialImage } from './EditorialImage';
 
 interface HeroIntroProps {
   content: BusinessPlanContent;
@@ -161,9 +160,9 @@ export function HeroIntro({
           </dl>
         </div>
 
-        {/* Asymmetric Editorial Hero Split: Narrative + Curves + Arched Founder Plate */}
-        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
-          <div className="flex flex-col justify-between lg:col-span-7">
+        {/* Clean Simple Intro Cover Layout: Headline, Narrative, Quote & Executive Contact Summary */}
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          <div className="flex flex-col justify-between lg:col-span-8">
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#5C6672]">
                 {hero.eyebrow}
@@ -186,51 +185,47 @@ export function HeroIntro({
                   : 'Atsama Owona Jules Deric — Crafted with precision in Yassa'}
               </p>
             </div>
-
-            {/* Cover Software UI Preview matching exact natural 10/7 ratio */}
-            <div className="mt-8">
-              <EditorialImage
-                src={BUSINESS_PLAN_ASSETS.coverSoftware}
-                alt="DevLedger Studio dark-mode bilingual software receipt interface from atsama-dr.vercel.app"
-                caption={hero.studioCaption}
-                aspectClass="aspect-[10/7]"
-                variant="wave-card"
-              />
-            </div>
           </div>
 
-          {/* Right Column: Arched Editorial Founder Frame */}
-          <div className="flex flex-col lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-t-[160px] rounded-b-3xl border border-[#DED8CB] bg-white p-5 shadow-xs">
-              <EditorialImage
-                src={BUSINESS_PLAN_ASSETS.founderPortrait}
-                alt="Atsama Owona Jules Deric seated at his software development and design workstation with dual code monitors"
-                caption={hero.founderCaption}
-                aspectClass="aspect-[3/4]"
-                objectPosition="object-top"
-                variant="arch"
-                className="flex-1"
-              />
-              <div className="mt-5 border-t border-[#ECE7DC] pt-4 text-xs leading-relaxed text-[#475467]">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-semibold text-[#18222F]">{meta.preparedBy}</span>
-                  <span className="text-[#0369A1]">{meta.email}</span>
+          {/* Right Column: Clean Founder & Dossier Contact Card (no cover image) */}
+          <div className="lg:col-span-4">
+            <div className="rounded-3xl border border-[#DED8CB] bg-white p-6 shadow-xs">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0369A1]">
+                {language === 'fr' ? 'Promoteur & Contact Direct' : 'Founder & Direct Contact'}
+              </p>
+              <h2 className="mt-2 font-serif text-xl font-semibold text-[#18222F]">
+                {meta.preparedBy}
+              </h2>
+              <p className="mt-1 text-xs text-[#667085]">{meta.location}</p>
+
+              <dl className="mt-5 space-y-3 border-t border-[#ECE7DC] pt-4 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-[#667085]">Email</dt>
+                  <dd className="font-medium text-[#0369A1]">{meta.email}</dd>
                 </div>
-                <p className="mt-1 text-[#667085]">{meta.location}</p>
-                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[#F1EDE4] pt-2.5 text-[11px] font-medium text-[#344054]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="inline-flex h-4 w-4 items-center justify-center rounded-sm bg-[#0A66C2] text-[9px] font-bold text-white">in</span>
-                    <span>LinkedIn: Atsama Deric</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="inline-flex h-4 w-4 items-center justify-center rounded-sm bg-[#DC2626] text-[8px] font-bold text-white">▶</span>
-                    <span>YouTube: Atsama Deric</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#1877F2] text-[10px] font-bold text-white">f</span>
-                    <span>Facebook: Atsama Deric</span>
-                  </span>
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-[#667085]">WhatsApp</dt>
+                  <dd className="font-mono font-medium text-[#18222F]">+237 678 07 05 24</dd>
                 </div>
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-[#667085]">{meta.dateLabel}</dt>
+                  <dd className="font-medium text-[#18222F]">{meta.date}</dd>
+                </div>
+              </dl>
+
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#ECE7DC] pt-4 text-[11px] font-medium text-[#344054]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex h-4 w-4 items-center justify-center rounded-sm bg-[#0A66C2] text-[9px] font-bold text-white">in</span>
+                  <span>LinkedIn: Atsama Deric</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex h-4 w-4 items-center justify-center rounded-sm bg-[#DC2626] text-[8px] font-bold text-white">▶</span>
+                  <span>YouTube: Atsama Deric</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#1877F2] text-[10px] font-bold text-white">f</span>
+                  <span>Facebook: Atsama Deric</span>
+                </span>
               </div>
             </div>
           </div>

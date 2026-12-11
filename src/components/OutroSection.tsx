@@ -1,5 +1,15 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Download, Mail, Printer, QrCode } from 'lucide-react';
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Clock,
+  Download,
+  Mail,
+  Printer,
+  QrCode,
+  ShieldCheck,
+  TrendingUp,
+} from 'lucide-react';
 import { BusinessPlanContent, Language } from '../types/businessPlan';
 import { BUSINESS_PLAN_ASSETS } from '../data/businessPlanData';
 import { PORTFOLIO_URL, generateQrDataUrl } from '../utils/qrAndFlyer';
@@ -25,7 +35,7 @@ export function OutroSection({
 
   useEffect(() => {
     let active = true;
-    generateQrDataUrl(PORTFOLIO_URL, '#18222F', '#FFFFFF', 320).then((url) => {
+    generateQrDataUrl(PORTFOLIO_URL, '#000000', '#FFFFFF', 400).then((url) => {
       if (active) setQrUrl(url);
     });
     return () => {
@@ -35,12 +45,12 @@ export function OutroSection({
 
   const exhibitAssets = [
     {
-      src: BUSINESS_PLAN_ASSETS.visitCardBack,
+      src: BUSINESS_PLAN_ASSETS.servicesShowcase,
       aspect: 'aspect-[4/3]',
     },
     {
-      src: BUSINESS_PLAN_ASSETS.devledgerQr,
-      aspect: 'aspect-[9/8]',
+      src: BUSINESS_PLAN_ASSETS.visitCardBack,
+      aspect: 'aspect-[4/3]',
     },
     {
       src: BUSINESS_PLAN_ASSETS.schoolIdQr,
@@ -142,14 +152,68 @@ export function OutroSection({
           </div>
 
           <div className="space-y-6 lg:col-span-6">
-            <EditorialImage
-              src={BUSINESS_PLAN_ASSETS.outroHorizon}
-              alt="Port of Douala harbor and city horizon overlooking the Wouri in Cameroon"
-              aspectClass="aspect-[4/3]"
-              variant="wave-card"
-              className="[&_figcaption]:text-slate-300 [&_div]:border-white/15"
-              caption={outro.horizonCaption}
-            />
+            {/* Concise Icon-Led Investor Commitment Summary */}
+            <div className="rounded-3xl border border-white/15 bg-white/5 p-6">
+              <div className="flex items-center justify-between gap-3 border-b border-white/15 pb-4">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#6EE7B7]">
+                    {language === 'fr' ? 'Synthèse Exécutive' : 'Investor Execution Summary'}
+                  </p>
+                  <h3 className="mt-1 font-serif text-xl font-semibold text-white">
+                    {language === 'fr' ? 'Fondamentaux Financiers An 1' : 'Year 1 Financial Fundamentals'}
+                  </h3>
+                </div>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#38BDF8]/15 text-[#7DD3FC]">
+                  <TrendingUp className="h-5 w-5" aria-hidden="true" />
+                </span>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {[
+                  {
+                    Icon: ShieldCheck,
+                    label: language === 'fr' ? 'Capital Requis' : 'Capital Required',
+                    val: '1,430,000 FCFA',
+                    frVal: '1 430 000 FCFA',
+                    note: language === 'fr' ? 'Équipement, fibre & terrain' : 'Equipment, internet & field ops',
+                  },
+                  {
+                    Icon: TrendingUp,
+                    label: language === 'fr' ? 'Bénéfice Net An 1' : 'Year 1 Net Profit',
+                    val: '3,720,000 FCFA',
+                    frVal: '3 720 000 FCFA',
+                    note: language === 'fr' ? 'Sur 5 750 000 FCFA de revenus' : 'On 5,750,000 FCFA gross revenue',
+                  },
+                  {
+                    Icon: CheckCircle2,
+                    label: language === 'fr' ? 'Multiplicateur Revenus' : 'Revenue Multiple',
+                    val: '4.0x Capital',
+                    frVal: '4,0x Capital',
+                    note: language === 'fr' ? '2,83 FCFA par franc dépensé' : '2.83 FCFA return per franc spent',
+                  },
+                  {
+                    Icon: Clock,
+                    label: language === 'fr' ? 'Seuil de Retour' : 'Capital Recovery',
+                    val: '4 – 5 Months',
+                    frVal: '4 – 5 Mois',
+                    note: language === 'fr' ? 'Trésorerie positive dès le Mois 2' : 'Cash positive from Month 2',
+                  },
+                ].map(({ Icon, label, val, frVal, note }) => (
+                  <div key={label} className="rounded-2xl border border-white/10 bg-[#111A27] p-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] uppercase tracking-wider text-slate-400">
+                        {label}
+                      </span>
+                      <Icon className="h-4 w-4 text-[#6EE7B7]" aria-hidden="true" />
+                    </div>
+                    <p className="mt-1.5 font-mono text-lg font-bold text-white tabular-nums">
+                      {language === 'fr' ? frVal : val}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-300">{note}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
 
             {/* PDF Export Action Box inside Outro */}
             <div className="no-print rounded-3xl border border-white/20 bg-white/5 p-6">
@@ -394,8 +458,34 @@ export function OutroSection({
           </div>
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-slate-400">
-            <p>© {new Date().getFullYear()} Atsama Dev · {meta.preparedBy}</p>
-            <p>{meta.location} · {meta.date}</p>
+            <div className="space-y-1">
+              <p>© {new Date().getFullYear()} Atsama Dev · {meta.preparedBy}</p>
+              <p>{meta.location} · {meta.date}</p>
+            </div>
+            <a
+              href={PORTFOLIO_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-3.5 py-2 text-left transition-colors hover:border-[#38BDF8]/50 hover:bg-white/10"
+            >
+              {qrUrl ? (
+                <img
+                  src={qrUrl}
+                  alt="Scan to open https://atsama-dr.vercel.app/#work"
+                  className="h-14 w-14 rounded-lg bg-white p-1 object-contain"
+                />
+              ) : (
+                <div className="h-14 w-14 rounded-lg bg-slate-200" />
+              )}
+              <div>
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#6EE7B7]">
+                  {language === 'fr' ? 'Scanner le Portfolio' : 'Scan Live Portfolio'}
+                </p>
+                <p className="mt-0.5 font-mono text-xs font-medium text-white">
+                  https://atsama-dr.vercel.app/#work
+                </p>
+              </div>
+            </a>
           </div>
         </div>
       </div>

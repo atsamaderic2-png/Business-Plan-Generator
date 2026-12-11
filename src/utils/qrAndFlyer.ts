@@ -6,13 +6,13 @@ export const WHATSAPP_DISPLAY = '+237 678 07 05 24';
 
 export async function generateQrDataUrl(
   url: string = PORTFOLIO_URL,
-  dark = '#18222F',
+  dark = '#000000',
   light = '#FFFFFF',
-  width = 360
+  width = 512
 ): Promise<string> {
   return QRCode.toDataURL(url, {
     width,
-    margin: 1,
+    margin: 2,
     errorCorrectionLevel: 'M',
     color: {
       dark,
@@ -94,7 +94,7 @@ export async function renderPromotionalFlyerDataUrl(
   const [logoImg, stampImg, qrUrl] = await Promise.all([
     loadRawImage(logoSrc),
     loadRawImage(stampSrc),
-    generateQrDataUrl(PORTFOLIO_URL, '#18222F', '#FFFFFF', 400),
+    generateQrDataUrl(PORTFOLIO_URL, '#000000', '#FFFFFF', 480),
   ]);
   const qrImg = await loadRawImage(qrUrl);
 

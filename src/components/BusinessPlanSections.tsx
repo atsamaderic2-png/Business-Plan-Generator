@@ -26,6 +26,8 @@ import {
   Smartphone,
   Sparkles,
   Stethoscope,
+  Target,
+  TrendingUp,
   Utensils,
   Video,
   Wallet,
@@ -123,7 +125,7 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
   return (
     <div className="mx-auto max-w-[1200px] px-6">
       {/* 01. EXECUTIVE SUMMARY */}
-      <section id="executive-summary" className="py-16 lg:py-20">
+      <section id="executive-summary" className="print-break-before py-16 lg:py-20">
         <SectionHeading index={sec1.index} kicker={sec1.kicker} title={sec1.title} />
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -175,13 +177,18 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
             <ThreePillarDiagram language={language} />
           </div>
 
-          {/* Asymmetric Margin Rail */}
-          <aside className="space-y-8 lg:col-span-4">
+          {/* Asymmetric Margin Rail — Icon-Led Investor Deal & Targets */}
+          <aside className="space-y-6 lg:col-span-4">
             <div className="rounded-3xl border border-[#18222F] bg-[#18222F] p-6 text-white shadow-sm">
-              <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#7DD3FC]">
-                {sec1.investorDealTitle}
-              </p>
-              <dl className="mt-5 divide-y divide-white/15">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#7DD3FC]">
+                  {sec1.investorDealTitle}
+                </p>
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-[#6EE7B7]">
+                  <Wallet className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </div>
+              <dl className="mt-4 divide-y divide-white/15">
                 {sec1.investorDealRows.map((row) => (
                   <div
                     key={row.label}
@@ -196,10 +203,15 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
               </dl>
             </div>
 
-            <div className="rounded-3xl border border-[#E5E0D5] bg-white p-6">
-              <h3 className="font-serif text-lg font-semibold text-[#18222F]">
-                {sec1.targetsTitle}
-              </h3>
+            <div className="rounded-3xl border border-[#E5E0D5] bg-white p-6 shadow-xs">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-serif text-lg font-semibold text-[#18222F]">
+                  {sec1.targetsTitle}
+                </h3>
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ECFDF5] text-[#0F766E]">
+                  <Target className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </div>
               <ol className="mt-4 space-y-3.5 text-sm leading-relaxed text-[#344054]">
                 {sec1.targets.map((target, idx) => (
                   <li key={idx} className="flex items-start gap-3 border-t border-[#F0ECE3] pt-3 first:border-t-0 first:pt-0">
@@ -211,14 +223,6 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
                 ))}
               </ol>
             </div>
-
-            <EditorialImage
-              src={BUSINESS_PLAN_ASSETS.execSummaryDouala}
-              alt="Bonanjo commercial avenue in Douala, Cameroon showing the SME corridor served by Atsama Dev"
-              caption={sec1.imageCaption}
-              aspectClass="aspect-[16/9]"
-              variant="wave-card"
-            />
           </aside>
         </div>
       </section>
@@ -234,7 +238,7 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
             <div className="rounded-3xl border border-[#DED8CB] bg-white p-4 shadow-sm">
               <EditorialImage
                 src={BUSINESS_PLAN_ASSETS.founderWorkstation2}
-                alt="Atsama Owona Jules Deric, Founder & Lead Software Engineer standing in front of Atsama Dev studio office in Douala"
+                alt="Atsama Owona Jules Deric seated at his software development and design workstation with dual code monitors"
                 aspectClass="aspect-[3/4]"
                 objectPosition="object-top"
                 variant="rounded"
@@ -413,40 +417,59 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
             </div>
           </div>
 
-          <div className="space-y-8 lg:col-span-5">
-            <EditorialImage
-              src={BUSINESS_PLAN_ASSETS.marketCommerce}
-              alt="Modern Akwa and Bonanjo high-rise towers in Douala illustrating commercial market demand"
-              caption={sec3.imageCaption}
-              aspectClass="aspect-[10/9]"
-              variant="wave-card"
-            />
-
-            <div className="grid grid-cols-2 gap-3.5">
-              {sec3.marketMetrics.map((m, idx) => (
-                <div
-                  key={m.label}
-                  className={`rounded-2xl border p-4 ${
-                    idx === 3
-                      ? 'border-[#0369A1] bg-[#F0F8FC]'
-                      : 'border-[#DED8CB] bg-white'
-                  }`}
-                >
-                  <p className="text-[11px] uppercase tracking-wider text-[#667085]">
-                    {m.label}
+          <div className="space-y-6 lg:col-span-5">
+            <div className="rounded-3xl border border-[#0369A1]/25 bg-gradient-to-br from-[#F0F8FC] to-white p-6 shadow-xs">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0369A1] text-white">
+                  <TrendingUp className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0369A1]">
+                    {language === 'fr' ? 'Pôle Économique Douala' : 'Douala Commercial Demand'}
                   </p>
-                  <p className="mt-1 font-mono text-2xl font-semibold text-[#0369A1] tabular-nums">
-                    {m.value}
+                  <p className="font-serif text-base font-semibold text-[#18222F]">
+                    {language === 'fr'
+                      ? 'Transition Mobile & Paiements Locaux'
+                      : 'Mobile-First Adoption & MoMo Checkout'}
                   </p>
-                  <p className="mt-1 text-xs text-[#475467]">{m.note}</p>
                 </div>
-              ))}
+              </div>
             </div>
 
-            <div className="rounded-3xl border border-[#E5E0D5] bg-white p-6">
-              <h3 className="font-serif text-lg font-semibold text-[#18222F]">
-                {sec3.marketMathTitle}
-              </h3>
+            <div className="grid grid-cols-2 gap-3.5">
+              {sec3.marketMetrics.map((m, idx) => {
+                const MetricIcon = idx === 0 ? Building2 : idx === 1 ? Smartphone : idx === 2 ? EyeOff : Target;
+                return (
+                  <div
+                    key={m.label}
+                    className={`rounded-2xl border p-4 ${
+                      idx === 3
+                        ? 'border-[#0369A1] bg-[#F0F8FC]'
+                        : 'border-[#DED8CB] bg-white'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-[11px] uppercase tracking-wider text-[#667085]">
+                        {m.label}
+                      </p>
+                      <MetricIcon className="h-3.5 w-3.5 shrink-0 text-[#0369A1]" aria-hidden="true" />
+                    </div>
+                    <p className="mt-1 font-mono text-2xl font-semibold text-[#0369A1] tabular-nums">
+                      {m.value}
+                    </p>
+                    <p className="mt-1 text-xs text-[#475467]">{m.note}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="rounded-3xl border border-[#E5E0D5] bg-white p-6 shadow-xs">
+              <div className="flex items-center gap-2.5">
+                <Wallet className="h-4.5 w-4.5 text-[#0F766E]" aria-hidden="true" />
+                <h3 className="font-serif text-lg font-semibold text-[#18222F]">
+                  {sec3.marketMathTitle}
+                </h3>
+              </div>
               <p className="mt-2 text-sm leading-relaxed text-[#344054]">
                 {sec3.marketMath}
               </p>
@@ -532,13 +555,34 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
           </div>
 
           <div className="lg:col-span-6">
-            <EditorialImage
-              src={BUSINESS_PLAN_ASSETS.servicesShowcase}
-              alt="Ngo'o Elise CMYK print brand identity business card designed by Atsama Dev"
-              caption={sec4.imageCaption}
-              aspectClass="aspect-[4/3]"
-              variant="wave-card"
-            />
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+              {sec4.departments.map((dept, idx) => {
+                const DeptSummaryIcon = idx === 0 ? Palette : idx === 1 ? Globe : Smartphone;
+                return (
+                  <button
+                    key={dept.id}
+                    type="button"
+                    onClick={() => setActiveDeptId(dept.id)}
+                    className={`flex flex-col items-start rounded-3xl border p-5 text-left transition-all ${
+                      activeDeptId === dept.id
+                        ? 'border-[#0369A1] bg-[#F0F8FC] shadow-xs'
+                        : 'border-[#E5E0D5] bg-white hover:border-[#0369A1]/50'
+                    }`}
+                  >
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#18222F] text-[#7DD3FC]">
+                      <DeptSummaryIcon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="mt-3 font-mono text-[11px] font-semibold text-[#0369A1]">
+                      {dept.code}
+                    </span>
+                    <p className="mt-1 font-serif text-base font-semibold text-[#18222F]">
+                      {dept.title}
+                    </p>
+                    <p className="mt-1 text-xs text-[#5C6672]">{dept.subtitle}</p>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -691,7 +735,7 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
       <CurvedSectionDivider />
 
       {/* 06. COMPETITIVE ANALYSIS */}
-      <section className="py-16 lg:py-20">
+      <section className="print-break-before py-16 lg:py-20">
         <SectionHeading index={sec6.index} kicker={sec6.kicker} title={sec6.title} />
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -701,13 +745,23 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
                 <p key={i}>{p}</p>
               ))}
             </div>
-            <EditorialImage
-              src={BUSINESS_PLAN_ASSETS.competitiveGicam}
-              alt="GICAM Employers Headquarters in Bonanjo, Douala representing the high-cost corporate tier"
-              caption={sec6.imageCaption}
-              aspectClass="aspect-[16/9]"
-              variant="wave-card"
-            />
+            <div className="rounded-3xl border border-[#0369A1]/30 bg-[#18222F] p-6 text-white shadow-xs">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#6EE7B7]">
+                  <Crown className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#7DD3FC]">
+                    {language === 'fr' ? 'Positionnement Unique' : 'Unmatched Market Position'}
+                  </p>
+                  <p className="font-serif text-base font-semibold text-white">
+                    {language === 'fr'
+                      ? 'Qualité d’Agence · Prix PME · Réactivité WhatsApp'
+                      : 'Agency Quality · SME Pricing · WhatsApp Speed'}
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div className="lg:col-span-7">
@@ -813,91 +867,73 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
           })}
         </div>
 
-        <div className="mt-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div className="grid grid-cols-1 gap-5 rounded-3xl border border-[#E5E0D5] bg-white p-6 shadow-xs md:grid-cols-2 lg:col-span-8">
-            <div>
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="rounded-3xl border border-[#E5E0D5] bg-white p-6 shadow-xs">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F0F8FC] text-[#0369A1]">
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+              </span>
               <p className="text-xs font-semibold uppercase tracking-wider text-[#0369A1]">
                 {language === 'fr' ? 'Modèle d’Implantation' : 'Lean Studio Footprint'}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-[#344054]">
-                {sec7.workspaceNote}
-              </p>
             </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0369A1]">
+            <p className="mt-3 text-sm leading-relaxed text-[#344054]">
+              {sec7.workspaceNote}
+            </p>
+          </div>
+          <div className="rounded-3xl border border-[#E5E0D5] bg-white p-6 shadow-xs">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ECFDF5] text-[#0F766E]">
+                <Wrench className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
                 {sec7.toolchainLabel}
               </p>
-              <p className="mt-2 font-mono text-xs leading-relaxed text-[#18222F]">
-                {sec7.toolchain}
-              </p>
             </div>
-          </div>
-
-          <div className="lg:col-span-4">
-            {/* Tall vertical arch container fitting CNPS Tower portrait dimensions seamlessly */}
-            <EditorialImage
-              src={BUSINESS_PLAN_ASSETS.opsCnpsTower}
-              alt="CNPS Institutional Tower in Bonanjo, Douala representing disciplined execution workflows"
-              caption={sec7.imageCaption}
-              aspectClass="aspect-[3/4]"
-              variant="arch"
-              className="mx-auto max-w-[260px]"
-            />
+            <p className="mt-3 font-mono text-xs leading-relaxed text-[#18222F]">
+              {sec7.toolchain}
+            </p>
           </div>
         </div>
 
-        {/* 08. Organizational Structure & Real Douala School Campus */}
+        {/* 08. Organizational Structure */}
         <div className="mt-16 pt-12 border-t border-[#DED8CB]">
           <SectionHeading index={sec8.index} kicker={sec8.kicker} title={sec8.title} />
 
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-6">
-              <div className="space-y-4 text-base leading-[1.75] text-[#29323D]">
-                {sec8.paragraphs.map((p, idx) => (
-                  <p key={idx}>{p}</p>
-                ))}
-              </div>
+          <div className="max-w-3xl space-y-4 text-base leading-[1.75] text-[#29323D]">
+            {sec8.paragraphs.map((p, idx) => (
+              <p key={idx}>{p}</p>
+            ))}
+          </div>
 
-              <div className="space-y-3.5">
-                {sec8.roles.map((r, idx) => {
-                  const RoleIcon = idx === 0 ? Crown : idx === 1 ? Code2 : Briefcase;
-                  return (
-                    <div
-                      key={r.role}
-                      className="flex items-start gap-4 rounded-3xl border border-[#E5E0D5] bg-white p-5 shadow-xs"
-                    >
-                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F0F8FC] text-[#0369A1]">
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {sec8.roles.map((r, idx) => {
+              const RoleIcon = idx === 0 ? Crown : idx === 1 ? Code2 : Briefcase;
+              return (
+                <div
+                  key={r.role}
+                  className="flex flex-col justify-between rounded-3xl border border-[#E5E0D5] bg-white p-6 shadow-xs"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F0F8FC] text-[#0369A1]">
                         <RoleIcon className="h-4.5 w-4.5" aria-hidden="true" />
                       </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
-                          <span className="font-semibold text-[#0369A1]">{r.stage}</span>
-                          <span className="font-mono font-semibold text-[#18222F]">
-                            {r.compensation}
-                          </span>
-                        </div>
-                        <h4 className="mt-1 font-serif text-lg font-semibold text-[#18222F]">
-                          {r.role}
-                        </h4>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[#475467]">
-                          {r.scope}
-                        </p>
-                      </div>
+                      <span className="font-mono text-xs font-semibold text-[#0F766E]">
+                        {r.compensation}
+                      </span>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <EditorialImage
-                src={BUSINESS_PLAN_ASSETS.schoolAppShowcase}
-                alt="Lycée de New-Bell campus buildings in Douala, Cameroon representing private and public schools served by the School Management App"
-                caption={sec8.schoolAppCaption}
-                aspectClass="aspect-[3/2]"
-                variant="wave-card"
-              />
-            </div>
+                    <p className="mt-3 text-xs font-semibold text-[#0369A1]">{r.stage}</p>
+                    <h4 className="mt-1 font-serif text-lg font-semibold text-[#18222F]">
+                      {r.role}
+                    </h4>
+                    <p className="mt-2 text-sm leading-relaxed text-[#475467]">
+                      {r.scope}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1105,16 +1141,6 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
             subtitle={sec9.sub94.chartSubtitle}
             language={language}
           />
-
-          <div className="pt-4">
-            <EditorialImage
-              src={BUSINESS_PLAN_ASSETS.financeWouri}
-              alt="The Wouri Bridge in Douala linking Bonaberi to Akwa and Deïdo commercial hubs"
-              caption={sec9.imageCaption}
-              aspectClass="aspect-[19/10]"
-              variant="wave-card"
-            />
-          </div>
         </div>
       </section>
 
@@ -1124,68 +1150,81 @@ export function BusinessPlanSections({ content, language }: BusinessPlanSections
       <section className="print-break-before py-16 lg:py-20">
         <SectionHeading index={sec10.index} kicker={sec10.kicker} title={sec10.title} />
 
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          <div className="overflow-x-auto rounded-3xl border border-[#E5E0D5] bg-white shadow-xs lg:col-span-7">
-            <table className="w-full min-w-[480px] border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-[#E5E0D5] bg-[#FBF9F5] text-xs uppercase tracking-wider text-[#5C6672]">
-                  <th className="px-5 py-3.5 font-semibold">{sec10.headers.risk}</th>
-                  <th className="px-5 py-3.5 font-semibold">{sec10.headers.level}</th>
-                  <th className="px-5 py-3.5 font-semibold">{sec10.headers.mitigation}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#ECE7DC]">
-                {sec10.items.map((item, idx) => {
-                  const RiskIcon = RISK_ICONS[idx % RISK_ICONS.length];
-                  return (
-                    <tr key={item.risk}>
-                      <td className="px-5 py-4 font-semibold text-[#18222F]">
-                        <span className="inline-flex items-center gap-2">
-                          <RiskIcon className="h-4 w-4 shrink-0 text-[#0369A1]" aria-hidden="true" />
-                          <span>{item.risk}</span>
-                        </span>
-                      </td>
-                      <td className="px-5 py-4 font-mono text-xs font-semibold text-[#B91C1C]">
-                        {item.level}
-                      </td>
-                      <td className="px-5 py-4 leading-relaxed text-[#344054]">
-                        {item.mitigation}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+        <div className="overflow-x-auto rounded-3xl border border-[#E5E0D5] bg-white shadow-xs">
+          <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-[#E5E0D5] bg-[#FBF9F5] text-xs uppercase tracking-wider text-[#5C6672]">
+                <th className="px-5 py-3.5 font-semibold">{sec10.headers.risk}</th>
+                <th className="px-5 py-3.5 font-semibold">{sec10.headers.level}</th>
+                <th className="px-5 py-3.5 font-semibold">{sec10.headers.mitigation}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#ECE7DC]">
+              {sec10.items.map((item, idx) => {
+                const RiskIcon = RISK_ICONS[idx % RISK_ICONS.length];
+                return (
+                  <tr key={item.risk}>
+                    <td className="px-5 py-4 font-semibold text-[#18222F]">
+                      <span className="inline-flex items-center gap-2">
+                        <RiskIcon className="h-4 w-4 shrink-0 text-[#0369A1]" aria-hidden="true" />
+                        <span>{item.risk}</span>
+                      </span>
+                    </td>
+                    <td className="px-5 py-4 font-mono text-xs font-semibold text-[#B91C1C]">
+                      {item.level}
+                    </td>
+                    <td className="px-5 py-4 leading-relaxed text-[#344054]">
+                      {item.mitigation}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
 
-          <div className="lg:col-span-5">
-            <EditorialImage
-              src={BUSINESS_PLAN_ASSETS.riskPalaisJustice}
-              alt="Modern municipal institutional building in Douala representing formal client contracts and IP protection"
-              caption={sec10.imageCaption}
-              aspectClass="aspect-[16/9]"
-              variant="wave-card"
-            />
-          </div>
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {[
+            {
+              Icon: Lock,
+              title: language === 'fr' ? 'Acompte Obligatoire 60%' : '60% Written Upfront Deposit',
+              desc: language === 'fr'
+                ? 'Contrat signé avant toute production ; maquettes filigranées jusqu’au solde.'
+                : 'Written agreement before build start; watermarked previews until balance settles.',
+            },
+            {
+              Icon: Zap,
+              title: language === 'fr' ? 'Redondance Énergie & Data' : 'Power & Multi-SIM Redundancy',
+              desc: language === 'fr'
+                ? 'Autonomie batterie + secours 4G multi-opérateurs pour zéro retard critique.'
+                : 'Battery backup and dual-carrier 4G links ensure continuous delivery timelines.',
+            },
+            {
+              Icon: ShieldCheck,
+              title: language === 'fr' ? 'Sauvegardes & Double Auth' : 'Managed Backups & 2FA',
+              desc: language === 'fr'
+                ? 'Hébergement sécurisé, sauvegardes hebdomadaires et code source protégé.'
+                : 'Managed cloud hosting, automated weekly backups, and 2FA security.',
+            },
+          ].map(({ Icon, title, desc }) => (
+            <div key={title} className="flex items-start gap-3.5 rounded-3xl border border-[#E5E0D5] bg-white p-5 shadow-xs">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F0F8FC] text-[#0369A1]">
+                <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="font-serif text-base font-semibold text-[#18222F]">{title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#475467]">{desc}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
       <CurvedSectionDivider />
 
       {/* 11. IMPLEMENTATION TIMELINE - FIRST 90 DAYS */}
-      <section id="roadmap" className="py-16 lg:py-20">
+      <section id="roadmap" className="print-break-before py-16 lg:py-20">
         <SectionHeading index={sec11.index} kicker={sec11.kicker} title={sec11.title} />
-
-        <div className="mb-10">
-          <EditorialImage
-            src={BUSINESS_PLAN_ASSETS.roadmapAirport}
-            alt="Douala International Airport gateway symbolizing regional expansion from Yassa across Cameroon"
-            caption={sec11.imageCaption}
-            aspectClass="aspect-[4/3]"
-            variant="wave-card"
-            className="mx-auto max-w-2xl"
-          />
-        </div>
 
         {/* Connected Circular Milestone Arc (Desktop) */}
         <svg viewBox="0 0 900 32" className="mb-2 hidden w-full md:block" aria-hidden="true">

@@ -643,30 +643,18 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
   const icWrench = renderPdfIcon('wrench', '#0369A1');
   const icLayers = renderPdfIcon('layers', '#0F766E');
 
-  // 100% unique visual assets + cursive Dancing Script handwriting stamps
+  // Purposeful, non-redundant visual assets + cursive Dancing Script handwriting stamps
   const [
     qrDataUrl,
     logoImg,
-    portraitImg,
-    coverSoftwareImg,
-    execSummaryImg,
     founder2Img,
     devledgerImg,
     hotelSuiteImg,
     operationsPortImg,
     brandSignageImg,
-    marketDoualaImg,
-    visitCardFrontImg,
     flyerDataUrl,
-    competitiveGicamImg,
-    opsCnpsImg,
-    schoolImg,
-    financeWouriImg,
-    riskPalaisImg,
-    roadmapAirportImg,
-    horizonImg,
+    visitCardFrontImg,
     visitCardBackImg,
-    devledgerQrImg,
     schoolIdQrImg,
     signatureImg,
     stampImg,
@@ -675,28 +663,16 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
     cursFounderImg,
     cursOutroImg,
   ] = await Promise.all([
-    generateQrDataUrl(PORTFOLIO_URL, '#18222F', '#FFFFFF', 360),
+    generateQrDataUrl(PORTFOLIO_URL, '#000000', '#FFFFFF', 600),
     loadExactImage(BUSINESS_PLAN_ASSETS.logo, 700),
-    loadCoverImage(BUSINESS_PLAN_ASSETS.founderPortrait, 64 / 90, 0.1, 950),
-    loadExactImage(BUSINESS_PLAN_ASSETS.coverSoftware, 1200),
-    loadCoverImage(BUSINESS_PLAN_ASSETS.execSummaryDouala, 68 / 38, 0.5, 950),
     loadExactImage(BUSINESS_PLAN_ASSETS.founderWorkstation2, 1000),
     loadExactImage(BUSINESS_PLAN_ASSETS.introStudio, 1100),
     loadExactImage(BUSINESS_PLAN_ASSETS.hotelSuite, 1100),
     loadCoverImage(BUSINESS_PLAN_ASSETS.operationsPort, 86 / 38, 0.5, 900),
     loadCoverImage(BUSINESS_PLAN_ASSETS.brandSignage, 86 / 38, 0.5, 900),
-    loadCoverImage(BUSINESS_PLAN_ASSETS.marketCommerce, 70 / 48, 0.45, 950),
-    loadExactImage(BUSINESS_PLAN_ASSETS.servicesShowcase, 1100),
     renderPromotionalFlyerDataUrl(lang, BUSINESS_PLAN_ASSETS.logo, BUSINESS_PLAN_ASSETS.stamp),
-    loadCoverImage(BUSINESS_PLAN_ASSETS.competitiveGicam, 68 / 38, 0.5, 950),
-    loadCoverImage(BUSINESS_PLAN_ASSETS.opsCnpsTower, 54 / 72, 0.35, 850),
-    loadCoverImage(BUSINESS_PLAN_ASSETS.schoolAppShowcase, 76 / 50, 0.45, 950),
-    loadCoverImage(BUSINESS_PLAN_ASSETS.financeWouri, 180 / 48, 0.5, 1200),
-    loadCoverImage(BUSINESS_PLAN_ASSETS.riskPalaisJustice, 72 / 38, 0.5, 950),
-    loadCoverImage(BUSINESS_PLAN_ASSETS.roadmapAirport, 180 / 42, 0.5, 1200),
-    loadCoverImage(BUSINESS_PLAN_ASSETS.outroHorizon, 180 / 44, 0.5, 1200),
+    loadExactImage(BUSINESS_PLAN_ASSETS.servicesShowcase, 1100),
     loadExactImage(BUSINESS_PLAN_ASSETS.visitCardBack, 1100),
-    loadExactImage(BUSINESS_PLAN_ASSETS.devledgerQr, 1100),
     loadExactImage(BUSINESS_PLAN_ASSETS.schoolIdQr, 1100),
     loadExactImage(BUSINESS_PLAN_ASSETS.signature, 800),
     loadExactImage(BUSINESS_PLAN_ASSETS.stamp, 800),
@@ -734,7 +710,6 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
     ),
   ]);
 
-  const qrImg = await loadExactImage(qrDataUrl, 400);
   const flyerImg = await loadExactImage(flyerDataUrl, 1300);
 
   const capChartUrl = renderCapitalChart(data.sec9.sub91.items, isFr);
@@ -963,193 +938,150 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
   };
 
   // =========================================================================
-  // PAGE 1: NON-RECTANGULAR ARCHITECTURAL COVER PAGE
+  // PAGE 1: CLEAN MINIMALIST EXECUTIVE INTRO COVER PAGE (NO COVER IMAGES)
   // =========================================================================
   doc.setFillColor(251, 249, 245);
   doc.rect(0, 0, pageW, pageH, 'F');
 
-  // Subtle decorative soft background circle in upper-right quadrant
-  doc.setFillColor(232, 244, 250);
-  doc.circle(pageW - 22, 65, 36, 'F');
-
-  // Curved Rounded Navy Masthead + Sky diagonal accent wedge
+  // Top Curved Rounded Navy Masthead + Subtle Sky Accent Wedge (pure vector/typography)
   doc.setFillColor(24, 34, 47);
-  doc.roundedRect(12, 12, pageW - 24, 34, 5, 5, 'F');
+  doc.roundedRect(12, 12, pageW - 24, 32, 5, 5, 'F');
   doc.setFillColor(2, 132, 199);
-  doc.triangle(pageW - 56, 12, pageW - 12, 12, pageW - 12, 34, 'F');
-
-  if (logoImg) {
-    const lw = 34;
-    const lh = 22;
-    doc.setFillColor(255, 255, 255);
-    doc.setDrawColor(203, 213, 225);
-    doc.roundedRect(margin + 1, 16, lw + 4, lh + 4, 3, 3, 'FD');
-    const ratio = logoImg.width / logoImg.height;
-    let dlw = lw;
-    let dlh = dlw / ratio;
-    if (dlh > lh) {
-      dlh = lh;
-      dlw = dlh * ratio;
-    }
-    doc.addImage(
-      logoImg.dataUrl,
-      'JPEG',
-      margin + 3 + (lw - dlw) / 2,
-      18 + (lh - dlh) / 2,
-      dlw,
-      dlh
-    );
-  }
-
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(8);
-  doc.setTextColor(224, 242, 254);
-  doc.text(pdfSafe(data.meta.documentTag.toUpperCase()), pageW - margin - 2, 21.5, { align: 'right' });
+  doc.triangle(pageW - 56, 12, pageW - 12, 12, pageW - 12, 32, 'F');
 
   doc.setFont('times', 'bold');
-  doc.setFontSize(17.5);
+  doc.setFontSize(18);
   doc.setTextColor(255, 255, 255);
-  doc.text(pdfSafe(data.meta.title), pageW - margin - 2, 30, { align: 'right' });
+  doc.text(pdfSafe(data.meta.title), margin + 4, 26.5);
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.2);
+  doc.setFontSize(8.4);
   doc.setTextColor(203, 213, 225);
-  doc.text(pdfSafe(data.meta.subtitle), pageW - margin - 2, 37.5, { align: 'right' });
+  doc.text(pdfSafe(data.meta.subtitle), margin + 4, 34);
 
-  y = 54;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7.8);
+  doc.setTextColor(224, 242, 254);
+  doc.text(pdfSafe(data.meta.documentTag.toUpperCase()), pageW - margin - 2, 23, { align: 'right' });
+
+  doc.setFont('courier', 'bold');
+  doc.setFontSize(7.6);
+  doc.setTextColor(110, 231, 183);
+  doc.text(pdfSafe(data.meta.date.toUpperCase()), pageW - margin - 2, 33.5, { align: 'right' });
+
+  y = 62;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8.2);
   doc.setTextColor(3, 105, 161);
   doc.text(pdfSafe(data.hero.eyebrow.toUpperCase()), margin, y);
-  y += 6.8;
+  y += 9;
 
   doc.setFont('times', 'bold');
-  doc.setFontSize(21.5);
+  doc.setFontSize(23.5);
   doc.setTextColor(24, 34, 47);
   const headlineLines = doc.splitTextToSize(pdfSafe(data.hero.headline), contentW);
   doc.text(headlineLines, margin, y);
-  y += headlineLines.length * 8.4 + 2;
+  y += headlineLines.length * 9.5 + 4;
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9.4);
+  doc.setFontSize(10.2);
   doc.setTextColor(51, 65, 85);
   const leadLines = doc.splitTextToSize(pdfSafe(data.hero.lead), contentW);
   doc.text(leadLines, margin, y);
-  y += leadLines.length * 4.2 + 5;
+  y += leadLines.length * 4.8 + 12;
 
-  // Dynamic remaining vertical space on Cover Page
-  doc.setFont('times', 'italic');
-  doc.setFontSize(9.5);
-  const heroQuoteLines = doc.splitTextToSize(pdfSafe(data.hero.quote), contentW - 14);
-  const heroQuoteH = 5.5 + heroQuoteLines.length * 4.1 + cursCoverImg.hMm + 2;
+  // Clean Simple Dossier Metadata & Contact Summary Card (zero photos on Page 1)
+  const metaCardH = 44;
+  doc.setFillColor(255, 255, 255);
+  doc.setDrawColor(203, 213, 225);
+  doc.setLineWidth(0.4);
+  doc.roundedRect(margin, y, contentW, metaCardH, 4, 4, 'FD');
 
-  const kpiGap = 3;
-  const kpiW = (contentW - kpiGap * 3) / 4;
-  let kpiH = 26;
-  data.hero.kpis.forEach((kpi) => {
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(6.7);
-    const sl = doc.splitTextToSize(pdfSafe(kpi.sublabel), kpiW - 7);
-    kpiH = Math.max(kpiH, 19.5 + sl.length * 3 + 2);
+  doc.setFillColor(248, 250, 252);
+  doc.roundedRect(margin + 3, y + 3, contentW - 6, 8, 2, 2, 'F');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(7.5);
+  doc.setTextColor(3, 105, 161);
+  doc.text(
+    pdfSafe(isFr ? 'PRESENTATION DU DOSSIER & PROMOTEUR' : 'DOSSIER OVERVIEW & FOUNDER DETAILS'),
+    margin + 6,
+    y + 8.3
+  );
+
+  const metaHalfW = (contentW - 14) / 2;
+  const col1X = margin + 6;
+  const col2X = margin + 10 + metaHalfW;
+
+  const leftMeta = [
+    { l: data.meta.preparedByLabel, v: data.meta.preparedBy },
+    { l: data.meta.locationLabel, v: data.meta.location },
+    { l: data.meta.dateLabel, v: data.meta.date },
+  ];
+  const rightMeta = [
+    { l: 'Email', v: data.meta.email },
+    { l: 'WhatsApp', v: WHATSAPP_DISPLAY },
+    { l: data.meta.portfolioLabel, v: 'https://atsama-dr.vercel.app/#work' },
+  ];
+
+  leftMeta.forEach((item, i) => {
+    const ry = y + 17.5 + i * 8.2;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.4);
+    doc.setTextColor(100, 116, 139);
+    doc.text(pdfSafe(`${item.l}:`), col1X, ry);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.2);
+    doc.setTextColor(24, 34, 47);
+    doc.text(pdfSafe(item.v), col1X + 26, ry);
   });
 
-  const coverGridY = y;
-  const leftColW = 104;
-  const rightColW = 70;
-  const rightColX = pageW - margin - rightColW;
+  rightMeta.forEach((item, i) => {
+    const ry = y + 17.5 + i * 8.2;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.4);
+    doc.setTextColor(100, 116, 139);
+    doc.text(pdfSafe(`${item.l}:`), col2X, ry);
+    doc.setFont(i === 2 ? 'courier' : 'helvetica', 'bold');
+    doc.setFontSize(8);
+    doc.setTextColor(i === 2 ? 3 : 24, i === 2 ? 105 : 34, i === 2 ? 161 : 47);
+    doc.text(pdfSafe(item.v), col2X + 24, ry);
+  });
 
-  // Left: Live Dark-Mode DevLedger UI Preview (exact natural aspect 10:7 = 72.8mm) + Investor Contact QR & Social Card!
-  const leftUiH = drawRoundedMedia(
-    coverSoftwareImg,
-    margin,
-    coverGridY,
-    leftColW,
-    0,
-    isFr
-      ? 'DevLedger Studio (atsama-dr.vercel.app) : logiciel de facturation PDF & audit QR'
-      : 'DevLedger Studio (atsama-dr.vercel.app): bilingual PDF receipt & QR audit engine',
-    3.5
-  );
+  y += metaCardH + 12;
 
-  // Beneath Left UI on Cover: Scannable Portfolio QR + Official Social Channels ("Atsama Deric")
-  const qrCardY = coverGridY + leftUiH + 3;
-  const qrCardH = 25.5;
-  doc.setFillColor(255, 255, 255);
-  doc.setDrawColor(3, 105, 161);
-  doc.setLineWidth(0.4);
-  doc.roundedRect(margin, qrCardY, leftColW, qrCardH, 3.5, 3.5, 'FD');
+  // Clean Quote Strip
+  doc.setFont('times', 'italic');
+  doc.setFontSize(10.2);
+  const heroQuoteLines = doc.splitTextToSize(pdfSafe(data.hero.quote), contentW - 18);
+  const heroQuoteH = 7 + heroQuoteLines.length * 4.5 + cursCoverImg.hMm + 4;
 
-  if (qrImg) {
-    doc.addImage(qrImg.dataUrl, 'JPEG', margin + 2.5, qrCardY + 2.5, 20.5, 20.5);
-  }
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.1);
-  doc.setTextColor(15, 118, 110);
-  doc.text(
-    pdfSafe(isFr ? 'PORTFOLIO INVESTISSEUR EN DIRECT' : 'LIVE INVESTOR PORTFOLIO VERIFICATION'),
-    margin + 25.5,
-    qrCardY + 5.8
-  );
-  doc.setFont('courier', 'bold');
-  doc.setFontSize(7.3);
-  doc.setTextColor(24, 34, 47);
-  doc.text('https://atsama-dr.vercel.app/#work', margin + 25.5, qrCardY + 10.6);
-
-  doc.addImage(waIcon, 'PNG', margin + 25.5, qrCardY + 12.2, 3.2, 3.2);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(6.8);
-  doc.setTextColor(71, 85, 105);
-  doc.text(pdfSafe(`${WHATSAPP_DISPLAY} | ${data.meta.email}`), margin + 29.5, qrCardY + 14.8);
-
-  // Official Social Icons row on Cover QR Card
-  doc.addImage(liIcon, 'PNG', margin + 25.5, qrCardY + 17.5, 3.4, 3.4);
-  doc.addImage(ytIcon, 'PNG', margin + 29.5, qrCardY + 17.5, 3.4, 3.4);
-  doc.addImage(fbIcon, 'PNG', margin + 33.5, qrCardY + 17.5, 3.4, 3.4);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(6.7);
-  doc.setTextColor(24, 34, 47);
-  doc.text('LinkedIn / YouTube / Facebook : Atsama Deric', margin + 38.2, qrCardY + 20.1);
-
-  // Right: Founder Rounded Workstation Card matched seamlessly to coverGrid bottom
-  const founderCardH = qrCardY + qrCardH - coverGridY;
-  doc.setFillColor(255, 255, 255);
-  doc.setDrawColor(24, 34, 47);
-  doc.setLineWidth(0.45);
-  doc.roundedRect(rightColX, coverGridY, rightColW, founderCardH, 5, 5, 'FD');
-  drawRoundedMedia(portraitImg, rightColX + 3, coverGridY + 3, rightColW - 6, founderCardH - 22, undefined, 4);
-  doc.setFont('times', 'bold');
-  doc.setFontSize(9.5);
-  doc.setTextColor(24, 34, 47);
-  doc.text(pdfSafe(data.meta.preparedBy), rightColX + 4.5, coverGridY + founderCardH - 13);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(7.4);
-  doc.setTextColor(3, 105, 161);
-  doc.text(pdfSafe(data.meta.email), rightColX + 4.5, coverGridY + founderCardH - 8);
-  doc.setTextColor(100, 116, 139);
-  doc.text(pdfSafe(data.meta.location), rightColX + 4.5, coverGridY + founderCardH - 3.5);
-
-  y = coverGridY + founderCardH + 3.5;
-
-  // Rounded Cover Quote Strip + Handwritten Cursive Script Attribution
   doc.setFillColor(240, 253, 249);
   doc.setDrawColor(15, 118, 110);
   doc.setLineWidth(0.35);
   doc.roundedRect(margin, y, contentW, heroQuoteH, 4, 4, 'FD');
-  doc.setFont('times', 'italic');
-  doc.setFontSize(9.5);
   doc.setTextColor(24, 34, 47);
-  doc.text(heroQuoteLines, pageW / 2, y + 4.8, { align: 'center' });
+  doc.text(heroQuoteLines, pageW / 2, y + 6.5, { align: 'center' });
   doc.addImage(
     cursCoverImg.dataUrl,
     'PNG',
     (pageW - cursCoverImg.wMm) / 2,
-    y + 4.8 + heroQuoteLines.length * 4.1 - 0.5,
+    y + 6.5 + heroQuoteLines.length * 4.5,
     cursCoverImg.wMm,
     cursCoverImg.hMm
   );
-  y += heroQuoteH + 3.5;
+  y += heroQuoteH + 12;
 
-  // 4-Column Rounded Investor KPI Strip with Embedded Icons
+  // 4-Column Key Snapshot KPI Strip anchored cleanly in lower zone of Page 1
+  const kpiGap = 3.5;
+  const kpiW = (contentW - kpiGap * 3) / 4;
+  let kpiH = 29;
+  data.hero.kpis.forEach((kpi) => {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(6.8);
+    const sl = doc.splitTextToSize(pdfSafe(kpi.sublabel), kpiW - 7);
+    kpiH = Math.max(kpiH, 21 + sl.length * 3.1 + 3);
+  });
+
   const coverKpiIcons = [icWallet, icChart, icTarget, icBolt];
   data.hero.kpis.forEach((kpi, idx) => {
     const kx = margin + idx * (kpiW + kpiGap);
@@ -1159,80 +1091,90 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
     doc.setLineWidth(isDarkKpi ? 0.55 : 0.35);
     doc.roundedRect(kx, y, kpiW, kpiH, 3.5, 3.5, 'FD');
 
-    doc.addImage(coverKpiIcons[idx], 'PNG', kx + kpiW - 8.2, y + 2.4, 5.6, 5.6);
+    doc.addImage(coverKpiIcons[idx], 'PNG', kx + kpiW - 8.2, y + 2.6, 5.4, 5.4);
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(6.6);
+    doc.setFontSize(6.7);
     doc.setTextColor(isDarkKpi ? 110 : 71, isDarkKpi ? 231 : 85, isDarkKpi ? 183 : 105);
     const lblLines = doc.splitTextToSize(pdfSafe(kpi.label.toUpperCase()), kpiW - 12);
-    doc.text(lblLines[0] ?? '', kx + 3.5, y + 5.6);
+    doc.text(lblLines[0] ?? '', kx + 3.5, y + 5.8);
 
     doc.setFont('courier', 'bold');
-    doc.setFontSize(10);
+    doc.setFontSize(10.2);
     doc.setTextColor(isDarkKpi ? 255 : 3, isDarkKpi ? 255 : 105, isDarkKpi ? 255 : 161);
-    doc.text(pdfSafe(kpi.value), kx + 3.5, y + 13.5);
+    doc.text(pdfSafe(kpi.value), kx + 3.5, y + 14);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(6.7);
+    doc.setFontSize(6.8);
     doc.setTextColor(isDarkKpi ? 203 : 100, isDarkKpi ? 213 : 116, isDarkKpi ? 225 : 139);
     const subLines = doc.splitTextToSize(pdfSafe(kpi.sublabel), kpiW - 7);
-    doc.text(subLines, kx + 3.5, y + 18.8);
+    doc.text(subLines, kx + 3.5, y + 19.5);
   });
 
   // =========================================================================
-  // PAGE 2: DYNAMIC TOC & SECTION 01 EXECUTIVE SUMMARY
+  // PAGE 2: DEDICATED TABLE OF CONTENTS PAGE
   // =========================================================================
-  const s1Title = `${data.sec1.index}  ${data.sec1.title}`;
-  newPage(isFr ? 'Sommaire & Resume Executif' : 'Table of Contents & Executive Summary');
+  newPage(isFr ? 'Table des Matieres du Dossier' : 'Executive Document Index');
   const tocPageNumber = doc.getNumberOfPages();
 
-  const tocBoxY = y;
-  const tocBoxH = 49;
-  doc.setFillColor(248, 250, 252);
+  const tocBoxY = y + 4;
+  const tocBoxH = 200;
+  doc.setFillColor(255, 255, 255);
   doc.setDrawColor(24, 34, 47);
-  doc.setLineWidth(0.35);
-  doc.roundedRect(margin, tocBoxY, contentW, tocBoxH, 4, 4, 'FD');
+  doc.setLineWidth(0.4);
+  doc.roundedRect(margin, tocBoxY, contentW, tocBoxH, 4.5, 4.5, 'FD');
   doc.setFillColor(24, 34, 47);
-  doc.roundedRect(margin, tocBoxY, contentW, 8.5, 4, 4, 'F');
+  doc.roundedRect(margin, tocBoxY, contentW, 13, 4.5, 4.5, 'F');
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(8.5);
+  doc.setFontSize(10);
   doc.setTextColor(255, 255, 255);
   doc.text(
     isFr ? 'TABLE DES MATIERES DU DOSSIER' : 'EXECUTIVE DOCUMENT INDEX',
-    margin + 5,
-    tocBoxY + 5.7
+    margin + 6,
+    tocBoxY + 8.3
   );
+  doc.setFont('courier', 'bold');
+  doc.setFontSize(8);
   doc.setTextColor(125, 211, 252);
-  doc.text(pdfSafe(data.meta.date.toUpperCase()), pageW - margin - 5, tocBoxY + 5.7, {
+  doc.text(pdfSafe(data.meta.date.toUpperCase()), pageW - margin - 6, tocBoxY + 8.3, {
     align: 'right',
   });
-  y = tocBoxY + tocBoxH + 6;
 
-  drawSectionBanner(data.sec1.index, data.sec1.kicker, data.sec1.title, false, icLayers);
-
-  const s1SplitY = y;
-  const s1LeftW = 106;
-  const s1RightW = 68;
-  const s1RightX = pageW - margin - s1RightW;
-  const s1ImgCapH = drawRoundedMedia(
-    execSummaryImg,
-    s1RightX,
-    s1SplitY,
-    s1RightW,
-    38,
-    data.sec1.imageCaption,
-    3.5
+  // Subtle Currency & Reference Footer Card on Page 2
+  const tocNoteY = tocBoxY + tocBoxH + 8;
+  doc.setFillColor(248, 250, 252);
+  doc.setDrawColor(203, 213, 225);
+  doc.setLineWidth(0.35);
+  doc.roundedRect(margin, tocNoteY, contentW, 20, 3.5, 3.5, 'FD');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(7.6);
+  doc.setTextColor(3, 105, 161);
+  doc.text(
+    pdfSafe(isFr ? 'BASE MONETAIRE & VERIFICATION' : 'CURRENCY BASIS & VERIFICATION'),
+    margin + 5,
+    tocNoteY + 6.5
   );
-  let s1LeftY = s1SplitY + 2;
-  data.sec1.opening.forEach((p) => {
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.9);
-    doc.setTextColor(41, 50, 61);
-    const lines = doc.splitTextToSize(pdfSafe(p), s1LeftW);
-    doc.text(lines, margin, s1LeftY);
-    s1LeftY += lines.length * 3.85 + 2.5;
-  });
-  y = Math.max(s1SplitY + s1ImgCapH + 4, s1LeftY + 2);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.2);
+  doc.setTextColor(51, 65, 85);
+  doc.text(
+    pdfSafe(
+      isFr
+        ? 'Tous les montants financiers sont exprimes en Francs CFA (XAF / FCFA). Chaque section debute sur une nouvelle page.'
+        : 'All financial projections are stated in Central African CFA Francs (XAF / FCFA). Each section starts on a dedicated page.'
+    ),
+    margin + 5,
+    tocNoteY + 13
+  );
+
+  // =========================================================================
+  // SEC 01: EXECUTIVE SUMMARY (STARTS ON PAGE 3 SO SEC 02 LANDS ON PAGE 4)
+  // =========================================================================
+  const s1Title = `${data.sec1.index}  ${data.sec1.title}`;
+  drawSectionBanner(data.sec1.index, data.sec1.kicker, data.sec1.title, true, icLayers);
+
+  data.sec1.opening.forEach((p) => addBodyText(p, 8.9));
+  y += 1.5;
 
   // Three Integrated Pillar Rounded Cards with Vector Icons
   const pilIcons = [icCode, icMobile, icPalette];
@@ -1521,39 +1463,63 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
   }
 
   // =========================================================================
-  // SEC 03: MARKET ANALYSIS (MODERN AKWA/BONANJO SKYLINE)
+  // SEC 03: MARKET ANALYSIS (ICON-LED DEMAND OVERVIEW)
   // =========================================================================
   const s3Title = `${data.sec3.index}  ${data.sec3.title}`;
   drawSectionBanner(data.sec3.index, data.sec3.kicker, data.sec3.title, true, icChart);
 
   const mTopY = y;
-  const mTextW = 104;
-  const mImgW = 70;
-  const mImgX = pageW - margin - mImgW;
-  const mImgCapH = drawRoundedMedia(
-    marketDoualaImg,
-    mImgX,
-    mTopY,
-    mImgW,
-    48,
-    data.sec3.imageCaption,
-    4
+  const mTextW = 108;
+  const mCardW = 66;
+  const mCardX = pageW - margin - mCardW;
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  const mIntroLines = doc.splitTextToSize(pdfSafe(data.sec3.intro), mTextW);
+  doc.setFont('times', 'italic');
+  doc.setFontSize(8.8);
+  const bLines = doc.splitTextToSize(pdfSafe(data.sec3.bridgeStatement), mTextW);
+  const mTextTotalH = mIntroLines.length * 3.9 + 5 + bLines.length * 3.9;
+  const mCardH = Math.max(32, mTextTotalH);
+
+  doc.setFillColor(240, 248, 252);
+  doc.setDrawColor(3, 105, 161);
+  doc.setLineWidth(0.35);
+  doc.roundedRect(mCardX, mTopY, mCardW, mCardH, 4, 4, 'FD');
+  doc.addImage(icBuilding, 'PNG', mCardX + 4, mTopY + 4, 6.5, 6.5);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(7.3);
+  doc.setTextColor(3, 105, 161);
+  doc.text(
+    pdfSafe(isFr ? 'MARCHE CIBLE DOUALA' : 'DOUALA MARKET FOCUS'),
+    mCardX + 12.5,
+    mTopY + 8.3
   );
+  doc.setFont('times', 'bold');
+  doc.setFontSize(9.5);
+  doc.setTextColor(24, 34, 47);
+  const mRightSub = doc.splitTextToSize(
+    pdfSafe(
+      isFr
+        ? 'Visibilite Google, adoption mobile et encaissements MoMo sans friction.'
+        : 'Mobile-first commerce, local MoMo checkout, and digital trust.'
+    ),
+    mCardW - 8
+  );
+  doc.text(mRightSub, mCardX + 4, mTopY + 15.5);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.setTextColor(41, 50, 61);
-  const mIntroLines = doc.splitTextToSize(pdfSafe(data.sec3.intro), mTextW);
   doc.text(mIntroLines, margin, mTopY + 1.5);
 
   doc.setFont('times', 'italic');
   doc.setFontSize(8.8);
-  const bLines = doc.splitTextToSize(pdfSafe(data.sec3.bridgeStatement), mTextW);
   const bridgeY = mTopY + 2.5 + mIntroLines.length * 3.9 + 3;
   doc.setTextColor(3, 105, 161);
   doc.text(bLines, margin, bridgeY);
 
-  y = Math.max(mTopY + mImgCapH + 4, bridgeY + bLines.length * 3.9 + 4);
+  y = mTopY + mCardH + 5;
 
   // Market Metrics Strip (4 rounded boxes with vector icons)
   const mmIcons = [icBuilding, icMobile, icAlert, icTarget];
@@ -1657,29 +1623,13 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
   }
 
   // =========================================================================
-  // SEC 04: PRODUCTS AND SERVICES
+  // SEC 04: PRODUCTS AND SERVICES (ICON-LED 3-DEPARTMENT PILLARS)
   // =========================================================================
   const s4Title = `${data.sec4.index}  ${data.sec4.title}`;
   drawSectionBanner(data.sec4.index, data.sec4.kicker, data.sec4.title, true, icPalette);
 
-  const s4TopY = y;
-  const s4TextW = 104;
-  const s4ImgW = 70;
-  const s4ImgCapH = drawRoundedMedia(
-    visitCardFrontImg,
-    pageW - margin - s4ImgW,
-    s4TopY,
-    s4ImgW,
-    0,
-    data.sec4.imageCaption,
-    3.5
-  );
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
-  doc.setTextColor(41, 50, 61);
-  const s4IntroLines = doc.splitTextToSize(pdfSafe(data.sec4.intro), s4TextW);
-  doc.text(s4IntroLines, margin, s4TopY + 2);
-  y = Math.max(s4TopY + s4ImgCapH + 4, s4TopY + s4IntroLines.length * 4 + 6);
+  addBodyText(data.sec4.intro, 9);
+  y += 1;
 
   const deptIcons = [icPalette, icCode, icMobile];
   data.sec4.departments.forEach((dept, dIdx) => {
@@ -1885,14 +1835,13 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
   y += 3;
 
   // =========================================================================
-  // SEC 06: COMPETITIVE ANALYSIS (WITH GICAM DOUALA LANDMARK PHOTO)
+  // SEC 06: COMPETITIVE ANALYSIS
   // =========================================================================
   const s6Title = `${data.sec6.index}  ${data.sec6.title}`;
-  drawSectionBanner(data.sec6.index, data.sec6.kicker, data.sec6.title, false, icShield);
+  drawSectionBanner(data.sec6.index, data.sec6.kicker, data.sec6.title, true, icShield);
 
-  const s6ImgW = 68;
-  const s6TextW = contentW - s6ImgW - 6;
-  const s6ImgCapH = computeImageHeight(competitiveGicamImg, s6ImgW, 38, data.sec6.imageCaption).totalH;
+  const s6BadgeW = 66;
+  const s6TextW = contentW - s6BadgeW - 6;
   let s6TextNeeded = 0;
   const s6Paras = data.sec6.introParagraphs.map((p) => {
     doc.setFont('helvetica', 'normal');
@@ -1901,7 +1850,8 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
     s6TextNeeded += lines.length * 3.75 + 2.5;
     return lines;
   });
-  ensureSpace(Math.max(s6ImgCapH, s6TextNeeded) + 5, s6Title);
+  const s6CardH = Math.max(28, s6TextNeeded);
+  ensureSpace(s6CardH + 5, s6Title);
 
   const s6StartY = y;
   let s6ty = s6StartY + 1.5;
@@ -1912,16 +1862,32 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
     doc.text(lines, margin, s6ty);
     s6ty += lines.length * 3.75 + 2.5;
   });
-  drawRoundedMedia(
-    competitiveGicamImg,
-    pageW - margin - s6ImgW,
-    s6StartY,
-    s6ImgW,
-    38,
-    data.sec6.imageCaption,
-    4
+
+  const s6RightX = pageW - margin - s6BadgeW;
+  doc.setFillColor(24, 34, 47);
+  doc.roundedRect(s6RightX, s6StartY, s6BadgeW, s6CardH, 4, 4, 'F');
+  doc.addImage(icCrown, 'PNG', s6RightX + 4, s6StartY + 4, 6, 6);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(7.2);
+  doc.setTextColor(125, 211, 252);
+  doc.text(
+    pdfSafe(isFr ? 'AVANTAGE CONCURRENTIEL' : 'COMPETITIVE POSITION'),
+    s6RightX + 12,
+    s6StartY + 8.1
   );
-  y = Math.max(s6StartY + s6ImgCapH + 4, s6ty + 3);
+  doc.setFont('times', 'bold');
+  doc.setFontSize(9.2);
+  doc.setTextColor(255, 255, 255);
+  const edgeLines = doc.splitTextToSize(
+    pdfSafe(
+      isFr
+        ? "Qualite d'agence, tarifs PME accessibles et reactivite WhatsApp le jour meme."
+        : 'Agency-grade execution, fair SME pricing, and same-day WhatsApp support.'
+    ),
+    s6BadgeW - 8
+  );
+  doc.text(edgeLines, s6RightX + 4, s6StartY + 15);
+  y = Math.max(s6StartY + s6CardH, s6ty) + 4;
 
   const cCols = [34, 35, 34, 31, 46];
   const drawCompRow = (cells: string[], isHeader: boolean, rowIdx: number) => {
@@ -2052,100 +2018,102 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
   });
   y += stepH + 5;
 
-  // Sec 07 Bottom Split: Left = Workspace & Toolchain | Right = Tall CNPS Skyscraper Vertical Card (3:4 ratio)
-  const s7RightW = 54;
-  const s7LeftW = contentW - s7RightW - 6;
-  doc.setFont('courier', 'bold');
-  doc.setFontSize(7.3);
-  const tcLines = doc.splitTextToSize(
-    pdfSafe(`${data.sec7.toolchainLabel}: ${data.sec7.toolchain}`),
-    s7LeftW - 8
-  );
+  // Sec 07 Bottom Split: Balanced Icon-Backed Studio Footprint & Verified Toolchain Cards
+  const s7HalfW = (contentW - 5) / 2;
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7.8);
-  const wsLines = doc.splitTextToSize(pdfSafe(data.sec7.workspaceNote), s7LeftW - 8);
-  const s7BoxH = Math.max(54, 7 + tcLines.length * 3.6 + 4 + wsLines.length * 3.8 + 4);
-  const s7ImgCapH = computeImageHeight(opsCnpsImg, s7RightW, 72, data.sec7.imageCaption).totalH;
-  ensureSpace(Math.max(s7BoxH, s7ImgCapH) + 5, s7Title);
+  const wsLines = doc.splitTextToSize(pdfSafe(data.sec7.workspaceNote), s7HalfW - 9);
+  doc.setFont('courier', 'normal');
+  doc.setFontSize(7.4);
+  const tcLines = doc.splitTextToSize(pdfSafe(data.sec7.toolchain), s7HalfW - 9);
+  const s7BoxH = Math.max(26, 12 + Math.max(wsLines.length * 3.6, tcLines.length * 3.5) + 4);
+  ensureSpace(s7BoxH + 6, s7Title);
 
   const s7SplitY = y;
   doc.setFillColor(248, 250, 252);
   doc.setDrawColor(203, 213, 225);
-  doc.roundedRect(margin, s7SplitY, s7LeftW, s7BoxH, 4, 4, 'FD');
-  doc.setFont('courier', 'bold');
+  doc.roundedRect(margin, s7SplitY, s7HalfW, s7BoxH, 4, 4, 'FD');
+  doc.addImage(icBuilding, 'PNG', margin + 4, s7SplitY + 3.2, 5.2, 5.2);
+  doc.setFont('helvetica', 'bold');
   doc.setFontSize(7.4);
   doc.setTextColor(3, 105, 161);
-  doc.text(tcLines, margin + 4.5, s7SplitY + 7);
+  doc.text(
+    pdfSafe(isFr ? "MODELE D'IMPLANTATION" : 'LEAN STUDIO FOOTPRINT'),
+    margin + 10.5,
+    s7SplitY + 6.9
+  );
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7.8);
   doc.setTextColor(51, 65, 85);
-  doc.text(wsLines, margin + 4.5, s7SplitY + 9 + tcLines.length * 3.6 + 2);
+  doc.text(wsLines, margin + 4, s7SplitY + 12.2);
 
-  drawRoundedMedia(
-    opsCnpsImg,
-    pageW - margin - s7RightW,
-    s7SplitY,
-    s7RightW,
-    72,
-    data.sec7.imageCaption,
-    4
-  );
-  y = s7SplitY + Math.max(s7BoxH, s7ImgCapH) + 6;
+  const s7RightX = margin + s7HalfW + 5;
+  doc.setFillColor(248, 250, 252);
+  doc.setDrawColor(203, 213, 225);
+  doc.roundedRect(s7RightX, s7SplitY, s7HalfW, s7BoxH, 4, 4, 'FD');
+  doc.addImage(icLayers, 'PNG', s7RightX + 4, s7SplitY + 3.2, 5.2, 5.2);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(7.4);
+  doc.setTextColor(15, 118, 110);
+  doc.text(pdfSafe(data.sec7.toolchainLabel.toUpperCase()), s7RightX + 10.5, s7SplitY + 6.9);
+  doc.setFont('courier', 'normal');
+  doc.setFontSize(7.4);
+  doc.setTextColor(24, 34, 47);
+  doc.text(tcLines, s7RightX + 4, s7SplitY + 12.2);
+  y = s7SplitY + s7BoxH + 7;
 
-  // Sec 08 Organizational Structure (True Lycée de New-Bell School Campus Photo)
+  // Sec 08 Organizational Structure (Balanced 3-Column Role Cards with Icons)
   const s8Title = `${data.sec8.index}  ${data.sec8.title}`;
   drawSectionBanner(data.sec8.index, data.sec8.kicker, data.sec8.title, true, icCrown);
+  data.sec8.paragraphs.forEach((p) => addBodyText(p, 8.7));
+  y += 1.5;
 
-  const leftOrgW = 98;
-  const rightOrgW = 76;
-  const rightOrgX = pageW - margin - rightOrgW;
-  const orgImgCapH = computeImageHeight(schoolImg, rightOrgW, 50, data.sec8.schoolAppCaption).totalH;
-
-  let estOrgRolesH = 0;
+  const orgGap = 4;
+  const orgColW = (contentW - orgGap * 2) / 3;
+  let orgRowH = 38;
   const preparedRoles = data.sec8.roles.map((r) => {
     doc.setFont('times', 'bold');
-    doc.setFontSize(8.8);
-    const rl = doc.splitTextToSize(pdfSafe(r.role), leftOrgW - 12);
+    doc.setFontSize(8.9);
+    const rl = doc.splitTextToSize(pdfSafe(r.role), orgColW - 7);
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.4);
-    const sl = doc.splitTextToSize(pdfSafe(r.scope), leftOrgW - 6);
-    const rh = 10 + rl.length * 3.7 + 1 + sl.length * 3.3 + 3;
-    estOrgRolesH += rh + 3;
-    return { r, rl, sl, rh };
+    doc.setFontSize(7.3);
+    const sl = doc.splitTextToSize(pdfSafe(r.scope), orgColW - 7);
+    const rh = 18 + rl.length * 3.8 + sl.length * 3.3 + 4;
+    orgRowH = Math.max(orgRowH, rh);
+    return { r, rl, sl };
   });
-  ensureSpace(Math.max(orgImgCapH, estOrgRolesH) + 4, s8Title);
+  ensureSpace(orgRowH + 6, s8Title);
 
-  const orgY = y;
-  drawRoundedMedia(schoolImg, rightOrgX, orgY, rightOrgW, 50, data.sec8.schoolAppCaption, 4);
-
-  const orgIcons = [icCrown, icHandshake, icCode];
-  let oy = orgY;
-  preparedRoles.forEach(({ r, rl, sl, rh }, rIdx) => {
+  const orgIcons = [icCrown, icCode, icHandshake];
+  const orgStartY = y;
+  preparedRoles.forEach(({ r, rl, sl }, rIdx) => {
+    const ox = margin + rIdx * (orgColW + orgGap);
     doc.setFillColor(255, 255, 255);
     doc.setDrawColor(203, 213, 225);
-    doc.roundedRect(margin, oy, leftOrgW, rh, 3.5, 3.5, 'FD');
+    doc.roundedRect(ox, orgStartY, orgColW, orgRowH, 4, 4, 'FD');
 
-    doc.addImage(orgIcons[rIdx % orgIcons.length], 'PNG', margin + 3, oy + 2.2, 4.8, 4.8);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(6.9);
-    doc.setTextColor(3, 105, 161);
-    doc.text(pdfSafe(r.stage), margin + 9.2, oy + 5.2);
+    doc.addImage(orgIcons[rIdx % orgIcons.length], 'PNG', ox + 3.5, orgStartY + 3, 5.4, 5.4);
     doc.setFont('courier', 'bold');
+    doc.setFontSize(6.9);
     doc.setTextColor(15, 118, 110);
-    doc.text(pdfSafe(r.compensation), margin + leftOrgW - 3.5, oy + 5.2, { align: 'right' });
+    doc.text(pdfSafe(r.compensation), ox + orgColW - 3.5, orgStartY + 6.6, { align: 'right' });
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(6.8);
+    doc.setTextColor(3, 105, 161);
+    doc.text(pdfSafe(r.stage.toUpperCase()), ox + 3.5, orgStartY + 12.2);
 
     doc.setFont('times', 'bold');
-    doc.setFontSize(8.8);
+    doc.setFontSize(8.9);
     doc.setTextColor(24, 34, 47);
-    doc.text(rl, margin + 3.5, oy + 9.6);
+    doc.text(rl, ox + 3.5, orgStartY + 17);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.4);
+    doc.setFontSize(7.3);
     doc.setTextColor(71, 85, 105);
-    doc.text(sl, margin + 3.5, oy + 10.2 + rl.length * 3.7 + 0.6);
-    oy += rh + 3;
+    doc.text(sl, ox + 3.5, orgStartY + 17.8 + rl.length * 3.8);
   });
-  y = Math.max(orgY + orgImgCapH + 5, oy + 3);
+  y = orgStartY + orgRowH + 5;
 
   // =========================================================================
   // SEC 09: FINANCIAL PROJECTIONS — RED COST OF PRODUCTION & CHARTS
@@ -2487,20 +2455,7 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
     y += rh;
   });
 
-  // Wouri Bridge Image anchored cleanly beneath cash flow ledger
-  y += 5;
-  const wouriH = computeImageHeight(financeWouriImg, contentW, 48, data.sec9.imageCaption).totalH;
-  ensureSpace(wouriH + 4, s9Title);
-  const actualWouriH = drawRoundedMedia(
-    financeWouriImg,
-    margin,
-    y,
-    contentW,
-    48,
-    data.sec9.imageCaption,
-    4
-  );
-  y += actualWouriH + 4;
+  y += 4;
 
   // =========================================================================
   // SEC 10: RISK ASSESSMENT (WITH PALAIS DE JUSTICE DOUALA PHOTO) & SEC 11: ROADMAP
@@ -2556,48 +2511,54 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
   });
   y += 5;
 
-  // Sec 10 Matched Visual: Mairie de Douala 5ème Civic Building (1280x744 -> 16:9 ratio)
-  const pjLeftW = 72;
-  const pjImgH = Math.round((pjLeftW / (1280 / 744)) * 10) / 10; // exact 41.8mm
-  const pjBoxH = Math.max(44, pjImgH + 6);
-  const pjCapLines = doc.splitTextToSize(pdfSafe(data.sec10.imageCaption), contentW - pjLeftW - 12);
-  ensureSpace(pjBoxH + 6, s10Title);
-  const pjPanelY = y;
-  doc.setFillColor(248, 250, 252);
-  doc.setDrawColor(203, 213, 225);
-  doc.roundedRect(margin, pjPanelY, contentW, pjBoxH, 4, 4, 'FD');
-  drawRoundedMedia(riskPalaisImg, margin + 3, pjPanelY + (pjBoxH - pjImgH) / 2, pjLeftW, pjImgH, undefined, 3);
-  doc.addImage(icLock, 'PNG', margin + pjLeftW + 8, pjPanelY + 8, 5.8, 5.8);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.5);
-  doc.setTextColor(3, 105, 161);
-  doc.text(
-    pdfSafe(isFr ? 'CADRE CONTRACTUEL & PROPRIETE INTELLECTUELLE' : 'LEGAL CONTRACTS & IP SAFEGUARDS'),
-    margin + pjLeftW + 15.5,
-    pjPanelY + 12
-  );
-  doc.setFont('times', 'italic');
-  doc.setFontSize(8.6);
-  doc.setTextColor(51, 65, 85);
-  doc.text(pjCapLines, margin + pjLeftW + 8, pjPanelY + 19.5);
-  y = pjPanelY + pjBoxH + 7;
+  // Sec 10 Icon-Led Governance & Contractual Safeguards Strip
+  const sgGap = 4;
+  const sgW = (contentW - sgGap * 2) / 3;
+  const sgCards = [
+    {
+      icon: icLock,
+      title: isFr ? 'Acompte Obligatoire 60%' : '60% Written Upfront Deposit',
+      desc: isFr
+        ? "Contrat signe avant production ; maquettes filigranees jusqu'au solde."
+        : 'Written contract before start; watermarked previews until balance settles.',
+    },
+    {
+      icon: icBolt,
+      title: isFr ? 'Redondance Energie & 4G' : 'Power & Multi-SIM Backup',
+      desc: isFr
+        ? 'Batterie haute capacite et 4G multi-operateurs pour zero retard.'
+        : 'Battery backup and dual-carrier 4G links keep deadlines on schedule.',
+    },
+    {
+      icon: icShield,
+      title: isFr ? 'Sauvegardes & Double Auth' : 'Managed Backups & 2FA',
+      desc: isFr
+        ? 'Hebergement manage securise, sauvegardes hebdomadaires et acces protege.'
+        : 'Managed hosting, automated weekly backups, and 2FA code protection.',
+    },
+  ];
+  const sgH = 26;
+  ensureSpace(sgH + 6, s10Title);
+  sgCards.forEach((sg, idx) => {
+    const sx = margin + idx * (sgW + sgGap);
+    doc.setFillColor(248, 250, 252);
+    doc.setDrawColor(203, 213, 225);
+    doc.roundedRect(sx, y, sgW, sgH, 3.5, 3.5, 'FD');
+    doc.addImage(sg.icon, 'PNG', sx + 3.5, y + 3, 5.2, 5.2);
+    doc.setFont('times', 'bold');
+    doc.setFontSize(8.3);
+    doc.setTextColor(24, 34, 47);
+    doc.text(pdfSafe(sg.title), sx + 10.2, y + 6.7);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.1);
+    doc.setTextColor(71, 85, 105);
+    doc.text(doc.splitTextToSize(pdfSafe(sg.desc), sgW - 7), sx + 3.5, y + 12.2);
+  });
+  y += sgH + 7;
 
-  // Sec 11 First 90 Days Implementation Roadmap (Connected Milestone Arc + Airport Gateway)
+  // Sec 11 First 90 Days Implementation Roadmap (Clean Icon Milestone Arc)
   const s11Title = `${data.sec11.index}  ${data.sec11.title}`;
-  drawSectionBanner(data.sec11.index, data.sec11.kicker, data.sec11.title, false, icRocket);
-
-  const airImgH = computeImageHeight(roadmapAirportImg, contentW, 42, data.sec11.imageCaption).totalH;
-  ensureSpace(airImgH + 4, s11Title);
-  const actualAirH = drawRoundedMedia(
-    roadmapAirportImg,
-    margin,
-    y,
-    contentW,
-    42,
-    data.sec11.imageCaption,
-    4
-  );
-  y += actualAirH + 6;
+  drawSectionBanner(data.sec11.index, data.sec11.kicker, data.sec11.title, true, icRocket);
 
   const phGap = 4;
   const phW = (contentW - phGap * 2) / 3;
@@ -2686,10 +2647,7 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
   const s12Title = `${data.outro.index}  ${data.outro.title}`;
   drawSectionBanner(data.outro.index, data.outro.kicker, data.outro.title, true, icSparkles);
 
-  const hImgH = drawRoundedMedia(horizonImg, margin, y, contentW, 44, data.outro.horizonCaption, 4.5);
-  y += hImgH + 4;
-
-  data.outro.paragraphs.forEach((p) => addBodyText(p, 8.8));
+  data.outro.paragraphs.forEach((p) => addBodyText(p, 8.9));
 
   // Closing Quote + Cursive Handwritten Dedication + Official Founder Signature & Studio Stamp Seal Block
   doc.setFont('times', 'italic');
@@ -2869,7 +2827,7 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
   const exW = (contentW - 6) / 2;
   const maxExW = exW - 8;
   const maxExH = 46;
-  const exhibitMedia = [visitCardBackImg, devledgerQrImg, schoolIdQrImg, null];
+  const exhibitMedia = [visitCardFrontImg, visitCardBackImg, schoolIdQrImg, null];
   const exhibits = data.appendix.appD.exhibits;
 
   for (let r = 0; r < exhibits.length; r += 2) {
@@ -2918,14 +2876,18 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
         doc.setFillColor(240, 248, 252);
         doc.setDrawColor(3, 105, 161);
         doc.roundedRect(cx + 4, y + 4, maxExW, mediaH, 3.5, 3.5, 'FD');
-        if (qrImg) {
-          const qrDim = 31;
-          doc.addImage(qrImg.dataUrl, 'JPEG', cx + (exW - qrDim) / 2, y + 6.5, qrDim, qrDim);
-        }
+        const qrDim = 32;
+        const exQrX = cx + (exW - qrDim) / 2;
+        const exQrY = y + 6;
+        doc.setFillColor(255, 255, 255);
+        doc.roundedRect(exQrX - 1.5, exQrY - 1.5, qrDim + 3, qrDim + 3, 2, 2, 'F');
+        doc.addImage(qrDataUrl, 'PNG', exQrX, exQrY, qrDim, qrDim);
+        doc.link(exQrX - 1.5, exQrY - 1.5, qrDim + 3, qrDim + 3, { url: PORTFOLIO_URL });
         doc.setFont('courier', 'bold');
         doc.setFontSize(7.2);
         doc.setTextColor(3, 105, 161);
-        doc.text('atsama-dr.vercel.app/#work', cx + exW / 2, y + mediaH + 0.8, { align: 'center' });
+        doc.text('https://atsama-dr.vercel.app/#work', cx + exW / 2, y + mediaH + 1.2, { align: 'center' });
+        doc.link(cx + 6, y + mediaH - 3, maxExW - 4, 6, { url: PORTFOLIO_URL });
       }
 
       doc.setFont('courier', 'bold');
@@ -2950,32 +2912,51 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
   // FILL DYNAMIC TABLE OF CONTENTS PAGE NUMBERS ON PAGE 2
   // =========================================================================
   doc.setPage(tocPageNumber);
-  const tocColW = (contentW - 12) / 2;
+  const tocRowH = 13.5;
   tocEntries.forEach((entry, idx) => {
-    const col = idx < 7 ? 0 : 1;
-    const row = idx < 7 ? idx : idx - 7;
-    const tx = margin + 4 + col * (tocColW + 4);
-    const ty = tocBoxY + 13.5 + row * 5.1;
+    const ty = tocBoxY + 21 + idx * tocRowH;
 
+    // Alternating subtle row tint inside TOC card
+    if (idx % 2 === 1) {
+      doc.setFillColor(248, 250, 252);
+      doc.roundedRect(margin + 4, ty - 6.5, contentW - 8, 10.5, 2, 2, 'F');
+    }
+
+    // Small dark index pill
+    doc.setFillColor(24, 34, 47);
+    doc.roundedRect(margin + 6, ty - 4.4, 9.5, 6.2, 1.5, 1.5, 'F');
     doc.setFont('courier', 'bold');
-    doc.setFontSize(7.4);
-    doc.setTextColor(3, 105, 161);
-    doc.text(pdfSafe(entry.index), tx, ty);
+    doc.setFontSize(7.6);
+    doc.setTextColor(125, 211, 252);
+    doc.text(pdfSafe(entry.index), margin + 10.75, ty - 0.1, { align: 'center' });
 
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.2);
+    // Full Section Title
+    doc.setFont('times', 'bold');
+    doc.setFontSize(10);
     doc.setTextColor(24, 34, 47);
     const tocTitle = pdfSafe(entry.title);
-    const maxTitleW = tocColW - 16;
-    let displayTitle = tocTitle;
-    while (doc.getTextWidth(displayTitle) > maxTitleW && displayTitle.length > 5) {
-      displayTitle = displayTitle.slice(0, -4) + '...';
-    }
-    doc.text(displayTitle, tx + 7.5, ty);
+    doc.text(tocTitle, margin + 19, ty);
 
+    // Subtle divider rule across remaining horizontal space
+    const titleW = doc.getTextWidth(tocTitle);
+    const lineStartX = margin + 21 + titleW;
+    const lineEndX = pageW - margin - 18;
+    if (lineEndX - lineStartX > 6) {
+      doc.setDrawColor(203, 213, 225);
+      doc.setLineWidth(0.25);
+      doc.line(lineStartX, ty - 1, lineEndX, ty - 1);
+    }
+
+    // Right-aligned page number
     doc.setFont('courier', 'bold');
-    doc.setTextColor(71, 85, 105);
-    doc.text(String(entry.page).padStart(2, '0'), tx + tocColW - 2, ty, { align: 'right' });
+    doc.setFontSize(9.5);
+    doc.setTextColor(3, 105, 161);
+    doc.text(
+      isFr ? `p. ${String(entry.page).padStart(2, '0')}` : `p. ${String(entry.page).padStart(2, '0')}`,
+      pageW - margin - 6,
+      ty,
+      { align: 'right' }
+    );
   });
 
   // =========================================================================
@@ -3030,15 +3011,14 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
       // Canvas-clipped rounded Dark Navy architectural plate (bookends Page 1 Cover Masthead cleanly)
       doc.addImage(closingFooterBg, 'PNG', margin, fBoxY, contentW, fBoxH);
 
-      // Left: High-Contrast White Rounded QR Badge
-      const qrBoxSize = 21;
-      const qrBoxX = margin + 4.2;
+      // Left: High-Contrast Pure White Rounded QR Badge (lossless PNG + clickable link)
+      const qrBoxSize = 21.6;
+      const qrBoxX = margin + 4;
       const qrBoxY = fBoxY + (fBoxH - qrBoxSize) / 2;
-      if (qrImg) {
-        doc.setFillColor(255, 255, 255);
-        doc.roundedRect(qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 2.8, 2.8, 'F');
-        doc.addImage(qrImg.dataUrl, 'JPEG', qrBoxX + 1.3, qrBoxY + 1.3, qrBoxSize - 2.6, qrBoxSize - 2.6);
-      }
+      doc.setFillColor(255, 255, 255);
+      doc.roundedRect(qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 2.5, 2.5, 'F');
+      doc.addImage(qrDataUrl, 'PNG', qrBoxX + 1.1, qrBoxY + 1.1, qrBoxSize - 2.2, qrBoxSize - 2.2);
+      doc.link(qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, { url: PORTFOLIO_URL });
 
       const infoX = qrBoxX + qrBoxSize + 5;
       const infoRightX = margin + contentW - 5;
@@ -3061,6 +3041,7 @@ export async function generateBusinessPlanPdf(lang: Language): Promise<void> {
       doc.setFontSize(7.6);
       doc.setTextColor(147, 197, 253);
       doc.text('https://atsama-dr.vercel.app/#work', infoRightX, fBoxY + 5.8, { align: 'right' });
+      doc.link(infoRightX - 58, fBoxY + 2, 58, 5.5, { url: PORTFOLIO_URL });
 
       // Row 2: Founder Identity Line
       doc.setFont('times', 'bold');
